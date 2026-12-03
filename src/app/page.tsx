@@ -1,33 +1,57 @@
 import {
-  ClipboardCheck,
-  FileText,
+  Activity,
+  Camera,
+  CheckCircle2,
   GraduationCap,
   Mic,
   ShieldCheck,
-  Timer,
+  Sparkles,
+  Stethoscope,
   WifiOff,
 } from 'lucide-react';
+import { AppShowcasePhone } from '@/components/AppShowcasePhone';
+import { AppStoreButtons } from '@/components/AppStoreButtons';
 import { ContactSection } from '@/components/ContactSection';
-import { EmotivePhoneDemo } from '@/components/EmotivePhoneDemo';
 import { Navbar } from '@/components/Navbar';
 import { Reveal } from '@/components/Reveal';
 import { StatsSection } from '@/components/StatsSection';
 import {
-  CLINICAL_FEATURES,
+  APP_MODES,
+  BENTO_FEATURES,
   EVIDENCE_CARDS,
+  NAV_LINKS,
   SCALE_STAGES,
   SITE_CONFIG,
   TEAM_MEMBERS,
+  TRUST_PILLARS,
   WORKFLOW_STEPS,
 } from '@/data/content';
 
-const FEATURE_ICONS = {
-  'wifi-off': WifiOff,
-  mic: Mic,
-  timer: Timer,
-  'clipboard-check': ClipboardCheck,
-  'file-text': FileText,
-  'graduation-cap': GraduationCap,
+const BENTO_STYLES = {
+  fuchsia: {
+    icon: Mic,
+    badge: 'bg-fuchsia-100 text-[#A21CAF]',
+    iconWrap: 'bg-fuchsia-50 text-[#C026D3] border-fuchsia-200',
+    dot: 'bg-[#D946EF]',
+  },
+  purple: {
+    icon: WifiOff,
+    badge: 'bg-purple-100 text-[#6B21A8]',
+    iconWrap: 'bg-purple-50 text-[#9333EA] border-purple-200',
+    dot: 'bg-[#A855F7]',
+  },
+  rose: {
+    icon: Activity,
+    badge: 'bg-rose-100 text-[#BE123C]',
+    iconWrap: 'bg-rose-50 text-[#E11D48] border-rose-200',
+    dot: 'bg-[#F43F5E]',
+  },
+  cyan: {
+    icon: Camera,
+    badge: 'bg-cyan-100 text-[#0E7490]',
+    iconWrap: 'bg-cyan-50 text-[#0891B2] border-cyan-200',
+    dot: 'bg-[#06B6D4]',
+  },
 } as const;
 
 export default function HomePage() {
@@ -39,106 +63,179 @@ export default function HomePage() {
         {/* HERO */}
         <section
           aria-label="Introduction"
-          className="relative pt-36 pb-24 sm:pt-44 sm:pb-28 overflow-hidden"
+          className="relative pt-32 pb-20 sm:pt-40 sm:pb-28 bg-[#F8FAFC] hero-grid-pattern overflow-hidden"
         >
+          {/* Soft ambient brand blobs */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-40 -left-28 w-[520px] h-[520px] rounded-full bg-[#FF4D94] blur-[95px] opacity-45 animate-drift-1"
+            className="pointer-events-none absolute -top-24 right-[-10%] w-[520px] h-[520px] rounded-full bg-[#D946EF]/15 blur-[110px]"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-48 -right-20 w-[500px] h-[500px] rounded-full bg-[#B3125A] blur-[95px] opacity-50 animate-drift-2"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-[28%] left-[44%] w-[360px] h-[360px] rounded-full bg-[#FF9CC4] blur-[95px] opacity-25 animate-drift-3"
+            className="pointer-events-none absolute bottom-0 left-[-10%] w-[480px] h-[480px] rounded-full bg-[#A855F7]/15 blur-[110px]"
           />
 
-          <div className="relative max-w-[1200px] mx-auto px-6 sm:px-8 flex flex-col lg:flex-row items-center gap-16">
-            <div className="flex-1 min-w-0">
-              <Reveal>
-                <p className="text-sm tracking-[0.16em] uppercase font-semibold text-grad mb-5">
-                  Postpartum haemorrhage response · Built in Nigeria
-                </p>
-              </Reveal>
-              <Reveal delay={80}>
-                <h1 className="font-display font-bold text-[clamp(44px,6.8vw,76px)] leading-[1.02] tracking-[-0.025em] text-white mb-7">
-                  Guide every step when{' '}
-                  <span className="shimmer-text">seconds count.</span>
-                </h1>
-              </Reveal>
-              <Reveal delay={160}>
-                <p className="text-lg sm:text-[21px] text-[#E3BFD0] leading-relaxed max-w-[570px] mb-10">
-                  MotivAid is a voice-first phone app that walks birth attendants through the WHO E-MOTIVE response to postpartum haemorrhage, and records what was done — even without internet.
-                </p>
-              </Reveal>
-              <Reveal delay={240}>
-                <div className="flex flex-wrap gap-4">
-                  <a
-                    href="#contact"
-                    className="inline-flex items-center justify-center px-7 py-3.5 rounded-full font-semibold text-base text-[#2A0A1B] bg-grad-pink shadow-[0_12px_32px_-10px_rgba(255,77,148,0.75)] hover:-translate-y-0.5 hover:shadow-[0_16px_38px_-10px_rgba(255,77,148,0.95)] transition-all"
+          <div className="relative max-w-[1200px] mx-auto px-6 sm:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-10 items-center">
+              <div className="lg:col-span-7">
+                <Reveal>
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-fuchsia-200 shadow-xs text-xs font-bold text-[#9333EA] mb-6">
+                    <Sparkles className="w-3.5 h-3.5 text-[#D946EF]" />
+                    <span>Maternal Health-Tech Startup · {SITE_CONFIG.appVersion}</span>
+                  </div>
+                </Reveal>
+
+                <Reveal delay={70}>
+                  <h1 className="font-display font-extrabold text-[clamp(40px,5.8vw,66px)] leading-[1.04] tracking-[-0.03em] text-slate-900">
+                    The voice-first clinical co-pilot when{' '}
+                    <span className="text-brand-gradient">seconds save mothers.</span>
+                  </h1>
+                </Reveal>
+
+                <Reveal delay={140}>
+                  <p className="mt-6 text-lg sm:text-[19.5px] text-slate-600 leading-relaxed max-w-[590px]">
+                    MotivAid equips midwives, nurses, and birth attendants with an offline-first mobile app that guides every step of the{' '}
+                    <strong className="font-semibold text-slate-900">WHO E-MOTIVE</strong> postpartum haemorrhage response — hands-free, timestamped, and built for frontline wards.
+                  </p>
+                </Reveal>
+
+                <Reveal delay={210}>
+                  <div className="mt-8">
+                    <AppStoreButtons variant="dark" size="lg" />
+                  </div>
+                </Reveal>
+
+                <Reveal delay={270}>
+                  <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-500">
+                    <span className="inline-flex items-center gap-1.5 font-medium text-slate-700">
+                      <ShieldCheck className="w-4 h-4 text-[#10B981]" />
+                      Works 100% offline
+                    </span>
+                    <a
+                      href="#product"
+                      className="font-semibold text-[#9333EA] hover:text-[#C026D3] transition-colors"
+                    >
+                      Explore the mobile platform &rarr;
+                    </a>
+                  </div>
+                </Reveal>
+              </div>
+
+              <div className="lg:col-span-5 flex justify-center">
+                <Reveal delay={160}>
+                  <AppShowcasePhone />
+                </Reveal>
+              </div>
+            </div>
+
+            {/* Trust Pillar Strip */}
+            <Reveal delay={260}>
+              <div className="mt-16 pt-8 border-t border-slate-200/80 flex flex-wrap items-center justify-center lg:justify-between gap-x-8 gap-y-3">
+                {TRUST_PILLARS.map((pillar) => (
+                  <span
+                    key={pillar}
+                    className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-600"
                   >
-                    Request a pilot
-                  </a>
-                  <a
-                    href="#how"
-                    className="inline-flex items-center justify-center px-7 py-3.5 rounded-full font-semibold text-base text-[#FCEFF5] border border-[#7A3B5C] hover:bg-[#FF4D94]/12 hover:border-[#FF4D94] transition-all"
-                  >
-                    See how it works
-                  </a>
-                </div>
-              </Reveal>
-              <Reveal delay={320}>
-                <div className="mt-8 flex flex-wrap items-center gap-3 text-sm text-[#C79DB2]">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-[#4A2339]">
-                    <ShieldCheck className="w-4 h-4 text-[#FF8FB8]" />
-                    WHO E-MOTIVE aligned
+                    <span className="w-1.5 h-1.5 rounded-full bg-brand-gradient" />
+                    {pillar}
                   </span>
-                  <span>Pilot-stage product, developed in Kano, Nigeria.</span>
-                </div>
-              </Reveal>
-            </div>
-
-            <div className="flex-none w-full lg:w-auto flex justify-center">
-              <Reveal delay={200}>
-                <EmotivePhoneDemo />
-              </Reveal>
-            </div>
+                ))}
+              </div>
+            </Reveal>
           </div>
         </section>
 
         {/* STATS */}
         <StatsSection />
 
-        {/* HOW IT WORKS */}
-        <section
-          id="how"
-          className="py-24 sm:py-28 bg-gradient-to-b from-[#FFF1F6] to-[#FFE0EC] text-[#3A1028]"
-        >
+        {/* PRODUCT BENTO GRID */}
+        <section id="product" className="py-24 sm:py-28 bg-white">
           <div className="max-w-[1200px] mx-auto px-6 sm:px-8">
             <Reveal>
-              <p className="text-sm tracking-[0.16em] uppercase font-semibold text-grad-deep mb-4">
-                How it works
-              </p>
-              <h2 className="font-display font-bold text-[clamp(34px,5vw,52px)] leading-[1.08] tracking-[-0.015em] max-w-[860px] text-[#3A1028]">
-                The protocol works. MotivAid helps teams use it every time.
-              </h2>
-              <p className="mt-5 text-lg sm:text-xl text-[#6A3A55] max-w-[720px] leading-relaxed">
-                Under pressure, steps get skipped and nothing is written down. MotivAid keeps the team on the bundle and builds the clinical record automatically.
-              </p>
+              <div className="max-w-3xl">
+                <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-fuchsia-100 text-[#A21CAF] mb-4">
+                  The MotivAid Platform
+                </span>
+                <h2 className="font-display font-extrabold text-[clamp(32px,4.5vw,48px)] leading-[1.08] tracking-tight text-slate-900">
+                  Engineered for high-pressure delivery rooms, not ideal lab conditions.
+                </h2>
+                <p className="mt-4 text-lg text-slate-600 leading-relaxed">
+                  Paper checklists get ignored in an emergency and cloud-only apps fail when hospital Wi-Fi drops. MotivAid combines voice automation, offline storage, and edge AI in one pocket-ready clinical tool.
+                </p>
+              </div>
+            </Reveal>
+
+            <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-6">
+              {BENTO_FEATURES.map((feat, idx) => {
+                const style = BENTO_STYLES[feat.accent];
+                const Icon = style.icon;
+                return (
+                  <Reveal key={feat.id} delay={idx * 70}>
+                    <div className="h-full rounded-[28px] bg-[#F8FAFC] border border-slate-200/90 p-8 hover:bg-white hover:border-fuchsia-200 hover:shadow-xl hover:shadow-purple-900/5 transition-all duration-300 flex flex-col">
+                      <div className="flex items-center justify-between gap-4 mb-6">
+                        <div
+                          className={`w-12 h-12 rounded-2xl border flex items-center justify-center ${style.iconWrap}`}
+                        >
+                          <Icon className="w-5 h-5" />
+                        </div>
+                        <span
+                          className={`text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full ${style.badge}`}
+                        >
+                          {feat.badge}
+                        </span>
+                      </div>
+
+                      <h3 className="font-display font-bold text-2xl text-slate-900 mb-3">
+                        {feat.title}
+                      </h3>
+                      <p className="text-[15.5px] text-slate-600 leading-relaxed flex-1">
+                        {feat.description}
+                      </p>
+
+                      <div className="mt-6 pt-5 border-t border-slate-200/80 flex flex-wrap gap-2">
+                        {feat.highlights.map((item) => (
+                          <span
+                            key={item}
+                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 px-3 py-1.5 rounded-full"
+                          >
+                            <span className={`w-1.5 h-1.5 rounded-full ${style.dot}`} />
+                            {item}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </Reveal>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* WORKFLOW */}
+        <section id="workflow" className="py-24 sm:py-28 bg-[#F8FAFC] border-y border-slate-200/80">
+          <div className="max-w-[1200px] mx-auto px-6 sm:px-8">
+            <Reveal>
+              <div className="max-w-3xl">
+                <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-purple-100 text-[#6B21A8] mb-4">
+                  How It Works
+                </span>
+                <h2 className="font-display font-extrabold text-[clamp(32px,4.5vw,48px)] leading-[1.08] tracking-tight text-slate-900">
+                  From admission to audit trail in four structured steps.
+                </h2>
+              </div>
             </Reveal>
 
             <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {WORKFLOW_STEPS.map((step, i) => (
                 <Reveal key={step.num} delay={i * 80}>
-                  <div className="h-full bg-white rounded-[26px] p-8 border border-[#FFC7DC] shadow-[0_18px_40px_-26px_rgba(179,18,90,0.45)] hover:-translate-y-2 hover:shadow-[0_30px_50px_-24px_rgba(179,18,90,0.55)] transition-all duration-300 flex flex-col gap-3">
-                    <span className="font-display font-bold text-xl text-grad-deep">
+                  <div className="h-full rounded-[26px] bg-white border border-slate-200 p-7 shadow-xs hover:-translate-y-1.5 hover:shadow-lg hover:shadow-purple-900/5 transition-all duration-300 flex flex-col">
+                    <span className="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-brand-gradient text-white font-display font-extrabold text-sm shadow-md shadow-fuchsia-500/20 mb-5">
                       {step.num}
                     </span>
-                    <h3 className="font-display font-bold text-[26px] text-[#3A1028]">
+                    <h3 className="font-display font-bold text-xl text-slate-900 mb-2.5">
                       {step.title}
                     </h3>
-                    <p className="text-[16.5px] text-[#6A3A55] leading-relaxed">
+                    <p className="text-[15px] text-slate-600 leading-relaxed">
                       {step.description}
                     </p>
                   </div>
@@ -148,90 +245,184 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* FEATURES */}
-        <section
-          id="features"
-          aria-label="Features"
-          className="py-24 sm:py-28 bg-gradient-to-b from-[#1A0A14] to-[#22101B]"
-        >
+        {/* DUAL-MODE DEEP DIVE */}
+        <section id="modes" className="py-24 sm:py-28 bg-[#0F172A] dark-grid-pattern text-white">
           <div className="max-w-[1200px] mx-auto px-6 sm:px-8">
             <Reveal>
-              <p className="text-sm tracking-[0.16em] uppercase font-semibold text-grad mb-4">
-                Built for the bedside
-              </p>
-              <h2 className="font-display font-bold text-[clamp(34px,5vw,52px)] leading-[1.08] tracking-[-0.015em] max-w-[820px] text-white">
-                Designed for busy wards and weak networks.
-              </h2>
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+                <div className="max-w-2xl">
+                  <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#D946EF]/20 text-[#F0ABFC] border border-[#D946EF]/30 mb-4">
+                    Two Modes · One Mobile App
+                  </span>
+                  <h2 className="font-display font-extrabold text-[clamp(32px,4.5vw,48px)] leading-[1.08] tracking-tight text-white">
+                    Ready for the emergency — and for the drills before it happens.
+                  </h2>
+                </div>
+                <p className="text-slate-400 text-sm max-w-sm leading-relaxed">
+                  After signing in, birth attendants switch seamlessly between live Clinical Mode and tiered Training Mode without leaving MotivAid.
+                </p>
+              </div>
             </Reveal>
 
-            <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {CLINICAL_FEATURES.map((feat, i) => {
-                const Icon = FEATURE_ICONS[feat.icon];
-                return (
-                  <Reveal key={feat.title} delay={(i % 3) * 80}>
-                    <div className="h-full border border-[#4A2339] hover:border-[#FF4D94] rounded-[26px] p-8 bg-gradient-to-br from-[#FF4D94]/[0.08] to-transparent hover:-translate-y-1.5 transition-all duration-300">
-                      <div className="w-11 h-11 rounded-2xl bg-[#FF4D94]/15 border border-[#FF4D94]/30 flex items-center justify-center text-[#FF8FB8] mb-5">
-                        <Icon className="w-5 h-5" />
-                      </div>
-                      <h3 className="font-display font-bold text-2xl text-white mb-2.5">
-                        {feat.title}
-                      </h3>
-                      <p className="text-[16.5px] text-[#E3BFD0] leading-relaxed">
-                        {feat.description}
-                      </p>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
+              {/* Clinical Mode Card */}
+              <Reveal>
+                <div className="h-full rounded-[28px] bg-[#1E293B]/90 border border-white/10 p-8 sm:p-9 flex flex-col">
+                  <div className="flex items-center gap-3 mb-5">
+                    <div className="w-11 h-11 rounded-2xl bg-accent-gradient flex items-center justify-center text-white shadow-lg shadow-rose-500/25">
+                      <Stethoscope className="w-5 h-5" />
                     </div>
-                  </Reveal>
-                );
-              })}
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#FDA4AF]">
+                      {APP_MODES.clinical.eyebrow}
+                    </span>
+                  </div>
+                  <h3 className="font-display font-bold text-2xl sm:text-[26px] text-white mb-2">
+                    {APP_MODES.clinical.title}
+                  </h3>
+                  <p className="text-slate-300 text-[15.5px] leading-relaxed mb-6">
+                    {APP_MODES.clinical.subtitle}
+                  </p>
+                  <ul className="flex flex-col gap-3 mt-auto">
+                    {APP_MODES.clinical.items.map((item) => (
+                      <li key={item} className="flex items-start gap-3 text-sm text-slate-200">
+                        <CheckCircle2 className="w-4 h-4 text-[#F43F5E] flex-none mt-0.5" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
+
+              {/* Training Mode Card */}
+              <Reveal delay={100}>
+                <div className="h-full rounded-[28px] bg-[#1E293B]/90 border border-white/10 p-8 sm:p-9 flex flex-col">
+                  <div className="flex items-center gap-3 mb-5">
+                    <div className="w-11 h-11 rounded-2xl bg-brand-gradient flex items-center justify-center text-white shadow-lg shadow-fuchsia-500/25">
+                      <GraduationCap className="w-5 h-5" />
+                    </div>
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#E879F9]">
+                      {APP_MODES.training.eyebrow}
+                    </span>
+                  </div>
+                  <h3 className="font-display font-bold text-2xl sm:text-[26px] text-white mb-2">
+                    {APP_MODES.training.title}
+                  </h3>
+                  <p className="text-slate-300 text-[15.5px] leading-relaxed mb-6">
+                    {APP_MODES.training.subtitle}
+                  </p>
+                  <ul className="flex flex-col gap-3 mt-auto">
+                    {APP_MODES.training.items.map((item) => (
+                      <li key={item} className="flex items-start gap-3 text-sm text-slate-200">
+                        <CheckCircle2 className="w-4 h-4 text-[#D946EF] flex-none mt-0.5" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
             </div>
           </div>
         </section>
 
-        {/* EVIDENCE */}
-        <section
-          id="evidence"
-          className="py-24 sm:py-28 bg-gradient-to-b from-[#FFF1F6] to-[#FFE0EC] text-[#3A1028]"
-        >
+        {/* DOWNLOAD APP BANNER (APP STORE & GOOGLE PLAY) */}
+        <section id="download" className="py-20 sm:py-24 bg-white">
           <div className="max-w-[1200px] mx-auto px-6 sm:px-8">
             <Reveal>
-              <p className="text-sm tracking-[0.16em] uppercase font-semibold text-grad-deep mb-4">
-                Where we are
-              </p>
-              <h2 className="font-display font-bold text-[clamp(34px,5vw,52px)] leading-[1.08] tracking-[-0.015em] text-[#3A1028] mb-14">
+              <div className="relative rounded-[34px] bg-brand-gradient p-8 sm:p-14 text-white overflow-hidden shadow-2xl shadow-purple-900/20">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-white/15 blur-3xl"
+                />
+                <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                  <div className="lg:col-span-7">
+                    <div className="inline-flex items-center gap-2.5 bg-white/15 backdrop-blur-sm border border-white/25 rounded-full px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider mb-5">
+                      <img
+                        src="/images/icon.png"
+                        alt="MotivAid icon"
+                        width={20}
+                        height={20}
+                        className="w-5 h-5 rounded-md"
+                      />
+                      Available for iOS &amp; Android Pilots
+                    </div>
+                    <h2 className="font-display font-extrabold text-[clamp(30px,4.2vw,46px)] leading-[1.08] tracking-tight">
+                      Put MotivAid in every birth attendant&rsquo;s pocket.
+                    </h2>
+                    <p className="mt-4 text-base sm:text-lg text-white/90 max-w-xl leading-relaxed">
+                      Install MotivAid on Android or iOS for your maternity ward, midwifery school, or health facility pilot. Runs offline out of the box.
+                    </p>
+                    <div className="mt-8">
+                      <AppStoreButtons variant="light" size="lg" />
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-5 flex justify-center lg:justify-end">
+                    <div className="rounded-3xl bg-white/95 text-slate-900 p-6 sm:p-7 max-w-[300px] shadow-xl flex flex-col items-center text-center">
+                      <img
+                        src="/images/motivaid-light.png"
+                        alt="MotivAid official brand mark"
+                        width={160}
+                        height={160}
+                        className="w-36 h-auto mb-3"
+                      />
+                      <p className="font-display font-bold text-sm text-slate-900">
+                        Voice-First Maternal Care
+                      </p>
+                      <p className="text-xs text-slate-500 mt-1">
+                        Cross-platform React Native · Offline SQLite · WHO E-MOTIVE
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* EVIDENCE */}
+        <section id="evidence" className="py-24 sm:py-28 bg-[#F8FAFC] border-t border-slate-200/80">
+          <div className="max-w-[1200px] mx-auto px-6 sm:px-8">
+            <Reveal>
+              <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-rose-100 text-[#BE123C] mb-4">
+                Traction &amp; Clinical Honesty
+              </span>
+              <h2 className="font-display font-extrabold text-[clamp(32px,4.5vw,48px)] leading-[1.08] tracking-tight text-slate-900 mb-14">
                 Early evidence, stated plainly.
               </h2>
             </Reveal>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               <div className="lg:col-span-6">
                 <Reveal>
-                  <blockquote className="relative pt-12 font-display font-medium text-[clamp(25px,3vw,34px)] leading-[1.26] text-[#3A1028]">
+                  <blockquote className="relative rounded-[28px] bg-white border border-slate-200 p-8 sm:p-10 shadow-sm">
                     <span
                       aria-hidden="true"
-                      className="absolute -top-4 -left-1 text-[112px] leading-none text-grad-deep select-none"
+                      className="block font-display text-6xl leading-none text-brand-gradient mb-2 select-none"
                     >
                       &ldquo;
                     </span>
-                    We don&rsquo;t waste time figuring out what to do next. The reminders and alert helped us stay on track.
-                    <cite className="block mt-5 font-sans not-italic text-base text-[#6A3A55]">
-                      Frontline maternity worker, Kano pilot
+                    <p className="font-display font-semibold text-2xl sm:text-[28px] leading-[1.3] text-slate-900">
+                      We don&rsquo;t waste time figuring out what to do next. The reminders and alert helped us stay on track.
+                    </p>
+                    <cite className="block mt-6 not-italic text-sm font-semibold text-slate-500">
+                      — Frontline maternity worker, Kano formative pilot
                     </cite>
                   </blockquote>
                 </Reveal>
               </div>
 
               <div className="lg:col-span-6 flex flex-col gap-4">
-                {EVIDENCE_CARDS.map((item, i) => (
-                  <Reveal key={item.title} delay={i * 100}>
-                    <div className="bg-white border border-[#FFC7DC] rounded-[22px] p-7 shadow-sm">
-                      <span className="inline-block text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-[#FFE0EC] text-[#B3125A] mb-3">
-                        {item.badge}
+                {EVIDENCE_CARDS.map((card, i) => (
+                  <Reveal key={card.title} delay={i * 100}>
+                    <div className="rounded-[24px] bg-white border border-slate-200 p-7 shadow-xs">
+                      <span className="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-fuchsia-50 text-[#A21CAF] border border-fuchsia-200/70 mb-3">
+                        {card.badge}
                       </span>
-                      <h3 className="font-display font-bold text-xl text-[#3A1028] mb-1.5">
-                        {item.title}
+                      <h3 className="font-display font-bold text-xl text-slate-900 mb-2">
+                        {card.title}
                       </h3>
-                      <p className="text-[15.5px] text-[#6A3A55] leading-relaxed">
-                        {item.description}
+                      <p className="text-[15px] text-slate-600 leading-relaxed">
+                        {card.description}
                       </p>
                     </div>
                   </Reveal>
@@ -241,74 +432,78 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* PATH TO SCALE */}
-        <section
-          id="scale"
-          className="py-24 sm:py-28 bg-gradient-to-br from-[#2A1022] to-[#4A1236]"
-        >
+        {/* SCALE ROADMAP */}
+        <section id="scale" className="py-24 sm:py-28 bg-white border-t border-slate-200/80">
           <div className="max-w-[1200px] mx-auto px-6 sm:px-8">
             <Reveal>
-              <p className="text-sm tracking-[0.16em] uppercase font-semibold text-grad mb-4">
-                Path to scale
-              </p>
-              <h2 className="font-display font-bold text-[clamp(34px,5vw,52px)] leading-[1.08] tracking-[-0.015em] max-w-[860px] text-white">
-                From Nigeria to the world, one proven step at a time.
-              </h2>
+              <div className="max-w-3xl">
+                <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-purple-100 text-[#6B21A8] mb-4">
+                  Path to Scale
+                </span>
+                <h2 className="font-display font-extrabold text-[clamp(32px,4.5vw,48px)] leading-[1.08] tracking-tight text-slate-900">
+                  From Kano to the world, one evidence-backed milestone at a time.
+                </h2>
+              </div>
             </Reveal>
 
-            <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
+            <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {SCALE_STAGES.map((stage, i) => (
-                <Reveal key={stage.region} delay={i * 120}>
-                  <div className="pt-6 border-t-[3px] border-[#FF4D94]">
-                    <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#FF8FB8]">
-                      Phase 0{i + 1}
-                    </span>
-                    <h3 className="font-display font-bold text-[28px] text-white mt-1 mb-2">
+                <Reveal key={stage.region} delay={i * 90}>
+                  <div className="h-full rounded-[24px] bg-[#F8FAFC] border border-slate-200 p-6 flex flex-col">
+                    <div className="flex items-center justify-between gap-2 mb-4">
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#9333EA]">
+                        {stage.phase}
+                      </span>
+                      <span
+                        className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
+                          i === 0
+                            ? 'bg-emerald-100 text-emerald-700'
+                            : 'bg-slate-200/80 text-slate-600'
+                        }`}
+                      >
+                        {stage.status}
+                      </span>
+                    </div>
+                    <h3 className="font-display font-bold text-2xl text-slate-900 mb-2">
                       {stage.region}
                     </h3>
-                    <p className="text-[16.5px] text-[#E3BFD0] leading-relaxed">
-                      {stage.description}
-                    </p>
+                    <p className="text-sm text-slate-600 leading-relaxed">{stage.description}</p>
                   </div>
                 </Reveal>
               ))}
             </div>
-
-            <Reveal delay={200}>
-              <p className="mt-10 text-base text-[#C79DB2]">
-                Each country brings its own approvals, languages, and partners. We move on only after evidence from the last step.
-              </p>
-            </Reveal>
           </div>
         </section>
 
         {/* TEAM */}
-        <section
-          id="team"
-          className="py-24 sm:py-28 bg-gradient-to-b from-[#FFF1F6] to-[#FFE0EC] text-[#3A1028]"
-        >
+        <section id="team" className="py-24 sm:py-28 bg-[#F8FAFC] border-t border-slate-200/80">
           <div className="max-w-[1200px] mx-auto px-6 sm:px-8">
             <Reveal>
-              <p className="text-sm tracking-[0.16em] uppercase font-semibold text-grad-deep mb-4">
-                Team
-              </p>
-              <h2 className="font-display font-bold text-[clamp(34px,5vw,52px)] leading-[1.08] tracking-[-0.015em] text-[#3A1028]">
+              <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-fuchsia-100 text-[#A21CAF] mb-4">
+                Founding Team
+              </span>
+              <h2 className="font-display font-extrabold text-[clamp(32px,4.5vw,48px)] leading-[1.08] tracking-tight text-slate-900">
                 Built in Kano by Team MotivAid.
               </h2>
             </Reveal>
 
             <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {TEAM_MEMBERS.map((member, i) => (
-                <Reveal key={member.name} delay={i * 80}>
-                  <div className="h-full bg-white border border-[#FFC7DC] rounded-[22px] p-7 flex flex-col gap-4 hover:-translate-y-1.5 transition-transform duration-300 shadow-sm">
-                    <div className="w-[54px] h-[54px] rounded-full bg-grad-deep text-white flex items-center justify-center font-display font-bold text-xl">
+                <Reveal key={member.name} delay={i * 70}>
+                  <div className="h-full rounded-[24px] bg-white border border-slate-200 p-7 flex flex-col gap-4 hover:border-fuchsia-300 hover:-translate-y-1 transition-all shadow-xs">
+                    <div className="w-14 h-14 rounded-2xl bg-brand-gradient text-white flex items-center justify-center font-display font-extrabold text-lg shadow-md shadow-fuchsia-500/20">
                       {member.initials}
                     </div>
                     <div>
-                      <h3 className="font-display font-bold text-[19px] text-[#3A1028]">
+                      <h3 className="font-display font-bold text-lg text-slate-900">
                         {member.name}
                       </h3>
-                      <p className="text-[15px] text-[#6A3A55] mt-0.5">{member.role}</p>
+                      <p className="text-xs font-bold uppercase tracking-wider text-[#9333EA] mt-0.5">
+                        {member.role}
+                      </p>
+                      <p className="text-sm text-slate-500 mt-2.5 leading-relaxed">
+                        {member.focus}
+                      </p>
                     </div>
                   </div>
                 </Reveal>
@@ -321,22 +516,51 @@ export default function HomePage() {
         <ContactSection />
       </main>
 
-      <footer className="border-t border-[#4A2339] bg-[#1A0A14] py-10 text-sm text-[#C79DB2]">
-        <div className="max-w-[1200px] mx-auto px-6 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="flex items-start gap-3 max-w-[620px]">
-            <img
-              src="/images/icon.png"
-              alt="MotivAid"
-              width={28}
-              height={28}
-              className="w-7 h-7 rounded-lg mt-0.5 flex-none"
-            />
-            <p>
-              MotivAid supports clinical decision-making and does not replace clinical judgement. Pilot-stage product.
-            </p>
+      {/* FOOTER */}
+      <footer className="bg-[#0F172A] text-slate-400 border-t border-slate-800 py-14">
+        <div className="max-w-[1200px] mx-auto px-6 sm:px-8">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-slate-800">
+            <div className="flex items-center gap-3">
+              <img
+                src="/images/icon.png"
+                alt="MotivAid"
+                width={36}
+                height={36}
+                className="w-9 h-9 rounded-xl"
+              />
+              <div>
+                <span className="font-display font-extrabold text-lg text-white block leading-none">
+                  {SITE_CONFIG.name}
+                </span>
+                <span className="text-xs text-slate-400">
+                  Voice-First Clinical AI for Maternal Health
+                </span>
+              </div>
+            </div>
+
+            <nav className="flex flex-wrap items-center gap-6 text-sm" aria-label="Footer">
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="hover:text-white transition-colors"
+                >
+                  {link.label}
+                </a>
+              ))}
+              <a href="#download" className="hover:text-white transition-colors">
+                Download
+              </a>
+            </nav>
           </div>
-          <div className="text-[#C79DB2]">
-            &copy; {new Date().getFullYear()} {SITE_CONFIG.name} · {SITE_CONFIG.domain} · Registered in Nigeria · Supports SDG 3 &amp; SDG 9
+
+          <div className="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-slate-400">
+            <p className="max-w-xl">
+              MotivAid supports clinical decision-making and does not replace clinical judgement. Pilot-stage product registered in Nigeria.
+            </p>
+            <p>
+              &copy; {new Date().getFullYear()} {SITE_CONFIG.name} · {SITE_CONFIG.domain} · Supports UN SDG 3 &amp; SDG 9
+            </p>
           </div>
         </div>
       </footer>

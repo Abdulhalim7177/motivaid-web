@@ -14,7 +14,9 @@ export function ContactSection() {
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`[MotivAid Pilot Inquiry] ${interest} — ${organization || name}`);
+    const subject = encodeURIComponent(
+      `[MotivAid Partnership] ${interest} — ${organization || name}`
+    );
     const body = encodeURIComponent(
       `Name: ${name}\nOrganization: ${organization}\nArea of interest: ${interest}\n\n${message}`
     );
@@ -23,45 +25,45 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-24 sm:py-28 animate-contact-flow text-[#2A0A1B]">
+    <section id="contact" className="py-24 sm:py-28 bg-brand-gradient-soft border-t border-fuchsia-100">
       <div className="max-w-[1200px] mx-auto px-6 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
           <div className="lg:col-span-6">
             <Reveal>
-              <p className="text-sm tracking-[0.16em] uppercase font-semibold text-[#3A0F26] mb-4">
-                Partner with us
-              </p>
-              <h2 className="font-display font-bold text-[clamp(34px,5vw,52px)] leading-[1.08] tracking-[-0.015em] text-[#2A0A1B]">
-                Help us move from prototype to proof.
+              <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-fuchsia-100 text-[#A21CAF] mb-4">
+                Partner &amp; Invest
+              </span>
+              <h2 className="font-display font-extrabold text-[clamp(32px,4.5vw,48px)] leading-[1.08] tracking-tight text-slate-900">
+                Help us move from <span className="text-brand-gradient">prototype to proof.</span>
               </h2>
-              <p className="mt-6 text-lg sm:text-xl text-[#3A0F26] leading-relaxed max-w-[540px]">
-                We are looking for partners who can open doors in maternal health. Introductions are as valuable to us as funding.
+              <p className="mt-5 text-lg text-slate-600 leading-relaxed max-w-[540px]">
+                We are partnering with hospitals, ministries of health, clinical researchers, and impact investors to validate MotivAid at scale across Africa.
               </p>
 
-              <div className="mt-8 flex flex-col gap-2.5 text-[16.5px] font-medium text-[#2A0A1B]">
+              <div className="mt-7 flex flex-wrap items-center gap-5 text-sm font-semibold text-slate-700">
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
-                  className="inline-flex items-center gap-2.5 hover:underline w-fit"
+                  className="inline-flex items-center gap-2 hover:text-[#9333EA] transition-colors"
                 >
-                  <Mail className="w-5 h-5" />
+                  <Mail className="w-4 h-4 text-[#C026D3]" />
                   {SITE_CONFIG.email}
                 </a>
-                <span className="inline-flex items-center gap-2.5">
-                  <MapPin className="w-5 h-5" />
+                <span className="inline-flex items-center gap-2">
+                  <MapPin className="w-4 h-4 text-[#C026D3]" />
                   {SITE_CONFIG.location}
                 </span>
               </div>
 
-              <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div className="mt-9 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 {PARTNERSHIP_ASKS.map((ask) => (
                   <div
                     key={ask.title}
-                    className="bg-white/88 hover:bg-white rounded-[20px] p-5 transition-all duration-300 hover:-translate-y-1 shadow-sm"
+                    className="rounded-2xl bg-white p-5 border border-slate-200/80 shadow-xs hover:border-fuchsia-300 hover:-translate-y-0.5 transition-all"
                   >
-                    <h3 className="font-display font-bold text-lg text-[#3A1028] mb-1">
+                    <h3 className="font-display font-bold text-base text-slate-900 mb-1">
                       {ask.title}
                     </h3>
-                    <p className="text-sm text-[#6A3A55] leading-relaxed">{ask.description}</p>
+                    <p className="text-sm text-slate-600 leading-relaxed">{ask.description}</p>
                   </div>
                 ))}
               </div>
@@ -69,22 +71,25 @@ export function ContactSection() {
           </div>
 
           <div className="lg:col-span-6">
-            <Reveal delay={120}>
+            <Reveal delay={100}>
               <form
                 onSubmit={handleSubmit}
-                className="bg-white/95 rounded-[28px] p-7 sm:p-9 shadow-[0_28px_60px_-24px_rgba(42,10,27,0.45)] border border-white"
+                className="rounded-[28px] bg-white p-7 sm:p-9 border border-slate-200 shadow-xl shadow-purple-900/5"
               >
-                <h3 className="font-display font-bold text-2xl text-[#3A1028]">
-                  Request a pilot or introduction
+                <h3 className="font-display font-bold text-2xl text-slate-900">
+                  Start a conversation
                 </h3>
-                <p className="mt-1.5 text-[15px] text-[#6A3A55]">
-                  Tell us how you would like to collaborate and we will follow up directly.
+                <p className="mt-1.5 text-sm text-slate-500">
+                  Request a hospital pilot, clinical research collaboration, or investor deck.
                 </p>
 
                 <div className="mt-6 flex flex-col gap-4">
                   <div>
-                    <label htmlFor="contact-name" className="block text-sm font-semibold text-[#3A1028] mb-1.5">
-                      Your name
+                    <label
+                      htmlFor="contact-name"
+                      className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5"
+                    >
+                      Full Name
                     </label>
                     <input
                       id="contact-name"
@@ -93,13 +98,16 @@ export function ContactSection() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Dr. Amina Bello"
-                      className="w-full rounded-xl border border-[#FFC7DC] bg-[#FFF8FB] px-4 py-3 text-[#2A0A1B] placeholder:text-[#9A6A82] focus:outline-none focus:ring-2 focus:ring-[#D6246E]"
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#D946EF]"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="contact-org" className="block text-sm font-semibold text-[#3A1028] mb-1.5">
-                      Facility or organization
+                    <label
+                      htmlFor="contact-org"
+                      className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5"
+                    >
+                      Facility, Ministry, or Organization
                     </label>
                     <input
                       id="contact-org"
@@ -107,32 +115,38 @@ export function ContactSection() {
                       required
                       value={organization}
                       onChange={(e) => setOrganization(e.target.value)}
-                      placeholder="Hospital, NGO, Ministry, or Research Group"
-                      className="w-full rounded-xl border border-[#FFC7DC] bg-[#FFF8FB] px-4 py-3 text-[#2A0A1B] placeholder:text-[#9A6A82] focus:outline-none focus:ring-2 focus:ring-[#D6246E]"
+                      placeholder="Hospital, NGO, Research Group, or Fund"
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#D946EF]"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="contact-interest" className="block text-sm font-semibold text-[#3A1028] mb-1.5">
-                      How can we work together?
+                    <label
+                      htmlFor="contact-interest"
+                      className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5"
+                    >
+                      Collaboration Area
                     </label>
                     <select
                       id="contact-interest"
                       value={interest}
                       onChange={(e) => setInterest(e.target.value)}
-                      className="w-full rounded-xl border border-[#FFC7DC] bg-[#FFF8FB] px-4 py-3 text-[#2A0A1B] focus:outline-none focus:ring-2 focus:ring-[#D6246E]"
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#D946EF]"
                     >
                       {PARTNERSHIP_ASKS.map((ask) => (
                         <option key={ask.title} value={ask.title}>
                           {ask.title}
                         </option>
                       ))}
-                      <option value="General inquiry">General inquiry</option>
+                      <option value="General Inquiry">General Inquiry</option>
                     </select>
                   </div>
 
                   <div>
-                    <label htmlFor="contact-msg" className="block text-sm font-semibold text-[#3A1028] mb-1.5">
+                    <label
+                      htmlFor="contact-msg"
+                      className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5"
+                    >
                       Message
                     </label>
                     <textarea
@@ -141,23 +155,23 @@ export function ContactSection() {
                       required
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      placeholder="Share a brief note about your facility, research focus, or pilot goals..."
-                      className="w-full rounded-xl border border-[#FFC7DC] bg-[#FFF8FB] px-4 py-3 text-[#2A0A1B] placeholder:text-[#9A6A82] focus:outline-none focus:ring-2 focus:ring-[#D6246E] resize-none"
+                      placeholder="Tell us about your maternity ward, research program, or partnership goals..."
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#D946EF] resize-none"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="mt-2 inline-flex items-center justify-center gap-2 w-full rounded-full py-3.5 px-6 font-semibold text-base text-white bg-[#2A0A1B] hover:bg-[#3A1028] transition-colors cursor-pointer"
+                    className="mt-1 inline-flex items-center justify-center gap-2 w-full rounded-xl py-3.5 px-6 font-semibold text-sm text-white bg-brand-gradient shadow-lg shadow-fuchsia-500/25 hover:opacity-95 transition-opacity cursor-pointer"
                   >
-                    Open email inquiry
+                    Send Partnership Inquiry
                     <ArrowUpRight className="w-4 h-4" />
                   </button>
 
                   {submitted && (
-                    <p className="flex items-center gap-2 text-sm text-[#B3125A] font-medium">
-                      <CheckCircle2 className="w-4 h-4 flex-none" />
-                      Your email client should open with a pre-filled message to {SITE_CONFIG.email}.
+                    <p className="flex items-center gap-2 text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2.5 font-medium">
+                      <CheckCircle2 className="w-4 h-4 flex-none text-emerald-600" />
+                      Your email client should open with a pre-filled inquiry to {SITE_CONFIG.email}.
                     </p>
                   )}
                 </div>
