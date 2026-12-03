@@ -25,45 +25,45 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-24 sm:py-28 animate-contact-flow text-[#2A0A1B]">
+    <section id="contact" className="py-24 sm:py-28 bg-[#F8FAFC] border-t border-slate-200/80">
       <div className="max-w-[1160px] mx-auto px-6 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-6">
             <Reveal>
-              <p className="text-xs tracking-[0.18em] uppercase font-bold text-[#3A0F26] mb-4">
+              <p className="text-xs tracking-[0.18em] uppercase font-bold text-[#D6246E] mb-3">
                 Partner With Us
               </p>
-              <h2 className="font-display font-bold text-[clamp(34px,4.8vw,50px)] leading-[1.06] tracking-tight text-[#2A0A1B]">
+              <h2 className="font-display font-bold text-[clamp(32px,4.5vw,48px)] leading-[1.08] tracking-tight text-slate-900">
                 Help us move from prototype to proof.
               </h2>
-              <p className="mt-5 text-lg text-[#3A0F26]/90 leading-relaxed max-w-[500px]">
-                We are partnering with hospitals, ministries, clinical researchers, and investors to scale safer childbirth across Africa.
+              <p className="mt-5 text-lg text-slate-600 leading-relaxed max-w-[500px]">
+                We are looking for hospitals, ministries, clinical researchers, and partners who can open doors in maternal health.
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-5 text-sm font-semibold text-[#2A0A1B]">
+              <div className="mt-7 flex flex-wrap items-center gap-5 text-sm font-semibold text-slate-700">
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
-                  className="inline-flex items-center gap-2 hover:underline"
+                  className="inline-flex items-center gap-2 hover:text-[#D6246E] transition-colors"
                 >
-                  <Mail className="w-4 h-4" />
+                  <Mail className="w-4 h-4 text-[#D6246E]" />
                   {SITE_CONFIG.email}
                 </a>
                 <span className="inline-flex items-center gap-2">
-                  <MapPin className="w-4 h-4" />
+                  <MapPin className="w-4 h-4 text-[#D6246E]" />
                   {SITE_CONFIG.location}
                 </span>
               </div>
 
-              <div className="mt-9 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="mt-9 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 {PARTNERSHIP_ASKS.map((ask) => (
                   <div
                     key={ask.title}
-                    className="rounded-2xl bg-white/88 hover:bg-white p-4.5 transition-all duration-300 hover:-translate-y-0.5"
+                    className="rounded-2xl bg-white border border-slate-200 p-5 hover:border-[#FF8FB8] transition-all"
                   >
-                    <h3 className="font-display font-bold text-base text-[#3A1028]">
+                    <h3 className="font-display font-bold text-base text-slate-900">
                       {ask.title}
                     </h3>
-                    <p className="text-xs text-[#6A3A55] mt-1 leading-relaxed">{ask.description}</p>
+                    <p className="text-xs text-slate-600 mt-1 leading-relaxed">{ask.description}</p>
                   </div>
                 ))}
               </div>
@@ -74,12 +74,12 @@ export function ContactSection() {
             <Reveal delay={100}>
               <form
                 onSubmit={handleSubmit}
-                className="rounded-[28px] bg-[#1A0A14]/95 text-[#FCEFF5] p-7 sm:p-9 shadow-[0_32px_70px_-24px_rgba(26,10,20,0.65)] border border-[#6B3350]"
+                className="rounded-[28px] bg-white p-7 sm:p-9 shadow-xl shadow-slate-900/5 border border-slate-200"
               >
-                <h3 className="font-display font-bold text-2xl text-white">
+                <h3 className="font-display font-bold text-2xl text-slate-900">
                   Request a pilot or introduction
                 </h3>
-                <p className="mt-1 text-sm text-[#C79DB2]">
+                <p className="mt-1 text-sm text-slate-500">
                   Send a brief note and we will follow up directly.
                 </p>
 
@@ -91,7 +91,7 @@ export function ContactSection() {
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Your name"
                     aria-label="Your name"
-                    className="w-full rounded-xl border border-[#4A2339] bg-[#26101E] px-4 py-3 text-sm text-white placeholder:text-[#9A6A82] focus:outline-none focus:ring-2 focus:ring-[#FF4D94]"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#FF4D94]"
                   />
 
                   <input
@@ -101,14 +101,14 @@ export function ContactSection() {
                     onChange={(e) => setOrganization(e.target.value)}
                     placeholder="Hospital, ministry, research group, or fund"
                     aria-label="Facility or organization"
-                    className="w-full rounded-xl border border-[#4A2339] bg-[#26101E] px-4 py-3 text-sm text-white placeholder:text-[#9A6A82] focus:outline-none focus:ring-2 focus:ring-[#FF4D94]"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#FF4D94]"
                   />
 
                   <select
                     value={interest}
                     onChange={(e) => setInterest(e.target.value)}
                     aria-label="Collaboration area"
-                    className="w-full rounded-xl border border-[#4A2339] bg-[#26101E] px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF4D94]"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF4D94]"
                   >
                     {PARTNERSHIP_ASKS.map((ask) => (
                       <option key={ask.title} value={ask.title}>
@@ -125,20 +125,20 @@ export function ContactSection() {
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="How would you like to collaborate?"
                     aria-label="Message"
-                    className="w-full rounded-xl border border-[#4A2339] bg-[#26101E] px-4 py-3 text-sm text-white placeholder:text-[#9A6A82] focus:outline-none focus:ring-2 focus:ring-[#FF4D94] resize-none"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#FF4D94] resize-none"
                   />
 
                   <button
                     type="submit"
-                    className="mt-1 inline-flex items-center justify-center gap-2 w-full rounded-full py-3.5 px-6 font-semibold text-sm text-[#2A0A1B] bg-rose-gradient shadow-[0_12px_30px_-8px_rgba(255,77,148,0.8)] hover:opacity-95 transition-opacity cursor-pointer"
+                    className="mt-1 inline-flex items-center justify-center gap-2 w-full rounded-full py-3.5 px-6 font-semibold text-sm text-[#2A0A1B] bg-rose-gradient shadow-[0_12px_28px_-8px_rgba(255,77,148,0.8)] hover:opacity-95 transition-opacity cursor-pointer"
                   >
                     Send Inquiry
                     <ArrowUpRight className="w-4 h-4" />
                   </button>
 
                   {submitted && (
-                    <p className="flex items-center gap-2 text-xs text-[#FFC2DB] font-medium">
-                      <CheckCircle2 className="w-4 h-4 flex-none text-[#FF8FB8]" />
+                    <p className="flex items-center gap-2 text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2.5 font-medium">
+                      <CheckCircle2 className="w-4 h-4 flex-none text-emerald-600" />
                       Email draft opened to {SITE_CONFIG.email}.
                     </p>
                   )}

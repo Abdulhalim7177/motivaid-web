@@ -3,20 +3,14 @@
 :root {
   --font-inter: 'Inter';
   --font-space-grotesk: 'Space Grotesk';
-  --bg: #1a0a14;
-  --bg2: #26101e;
-  --card: #2f1426;
-  --line: #4a2339;
-  --text: #fceff5;
-  --muted: #e3bfd0;
-  --faint: #c79db2;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
   --pink: #ff4d94;
   --pink2: #ff8fb8;
   --pink3: #ffc2db;
   --magenta: #d6246e;
-  --ink: #3a1028;
-  --paper: #fff1f6;
-  --paper2: #ffe0ec;
   --deep: #b3125a;
 }
 
@@ -27,7 +21,7 @@
 
   body {
     background-color: var(--bg);
-    color: var(--text);
+    color: var(--ink);
     font-family: var(--font-inter), system-ui, sans-serif;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
@@ -45,6 +39,7 @@
   font-family: var(--font-space-grotesk), system-ui, sans-serif;
 }
 
+/* Rose button & highlight gradients */
 .bg-rose-gradient {
   background: linear-gradient(120deg, #ff4d94 0%, #ff7ab0 48%, #ffb3d1 100%);
 }
@@ -68,7 +63,7 @@
 }
 
 .shimmer-rose {
-  background: linear-gradient(100deg, #ff4d94 10%, #ffc2db 42%, #ff4d94 74%);
+  background: linear-gradient(100deg, #b3125a 10%, #ff4d94 45%, #d6246e 80%);
   background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -76,41 +71,23 @@
   animation: shimmer 5.5s linear infinite;
 }
 
-.plum-grid {
+.hero-grid-pattern {
   background-image:
-    linear-gradient(to right, rgba(255, 194, 219, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 194, 219, 0.04) 1px, transparent 1px);
-  background-size: 56px 56px;
+    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  background-size: 52px 52px;
 }
 
-.glass-plum {
-  background: linear-gradient(160deg, rgba(47, 20, 38, 0.72), rgba(26, 10, 20, 0.85));
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 143, 184, 0.16);
-}
-
-.animate-contact-flow {
-  background: linear-gradient(135deg, #b3125a 0%, #ff4d94 55%, #ff9cc4 100%);
-  background-size: 200% 200%;
-  animation: flowBg 14s ease-in-out infinite alternate;
+.dark-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 52px 52px;
 }
 
 @keyframes shimmer {
   to {
     background-position: -220% 0;
-  }
-}
-
-@keyframes drift1 {
-  to {
-    transform: translate(110px, 80px) scale(1.12);
-  }
-}
-
-@keyframes drift2 {
-  to {
-    transform: translate(-120px, -70px) scale(1.08);
   }
 }
 
@@ -122,20 +99,6 @@
   50% {
     transform: translateY(-10px);
   }
-}
-
-@keyframes flowBg {
-  to {
-    background-position: 100% 100%;
-  }
-}
-
-.animate-drift-1 {
-  animation: drift1 18s ease-in-out infinite alternate;
-}
-
-.animate-drift-2 {
-  animation: drift2 22s ease-in-out infinite alternate;
 }
 
 .animate-float-gentle {

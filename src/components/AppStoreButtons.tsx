@@ -1,13 +1,14 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
+import { createPortal } from 'react-dom';
 import { ArrowUpRight, CheckCircle2, ShieldCheck, Smartphone, X } from 'lucide-react';
 import { SITE_CONFIG } from '@/data/content';
 
 type StorePlatform = 'ios' | 'android';
 
 interface AppStoreButtonsProps {
-  variant?: 'plum' | 'rose' | 'light';
+  variant?: 'rose' | 'dark' | 'light';
 }
 
 function AppleLogo({ className = 'w-5 h-5' }: { className?: string }) {
@@ -29,23 +30,42 @@ function GooglePlayLogo({ className = 'w-5 h-5' }: { className?: string }) {
   );
 }
 
-export function AppStoreButtons({ variant = 'plum' }: AppStoreButtonsProps) {
+export function AppStoreButtons({ variant = 'rose' }: AppStoreButtonsProps) {
   const [modalPlatform, setModalPlatform] = useState<StorePlatform | null>(null);
+  const [mounted, setMounted] = useState(false);
   const [facility, setFacility] = useState('');
   const [role, setRole] = useState('Midwife / Nurse');
   const [sent, setSent] = useState(false);
 
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!modalPlatform) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setModalPlatform(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [modalPlatform]);
+
   const primaryStyle =
     variant === 'rose'
-      ? 'bg-rose-gradient text-[#2A0A1B] shadow-[0_12px_32px_-10px_rgba(255,77,148,0.8)] hover:shadow-[0_16px_38px_-8px_rgba(255,77,148,0.95)]'
+      ? 'bg-rose-gradient text-[#2A0A1B] shadow-[0_12px_28px_-10px_rgba(255,77,148,0.75)] hover:shadow-[0_16px_34px_-8px_rgba(255,77,148,0.9)]'
       : variant === 'light'
-      ? 'bg-white text-[#2A0A1B] shadow-lg shadow-[#2A0A1B]/20 hover:bg-[#FFF1F6]'
-      : 'bg-[#2F1426]/90 text-[#FCEFF5] border border-[#6B3350] hover:border-[#FF4D94] hover:bg-[#3A1730]';
+      ? 'bg-white text-slate-900 border border-white/80 hover:bg-rose-50 shadow-lg shadow-slate-950/15'
+      : 'bg-slate-900 text-white border border-slate-800 hover:bg-slate-800 shadow-lg shadow-slate-900/15';
 
   const secondaryStyle =
     variant === 'light'
-      ? 'bg-[#2A0A1B] text-white border border-[#4A2339] hover:bg-[#3A1028]'
-      : 'bg-[#2F1426]/90 text-[#FCEFF5] border border-[#6B3350] hover:border-[#FF4D94] hover:bg-[#3A1730]';
+      ? 'bg-slate-900/90 text-white border border-white/20 hover:bg-slate-900'
+      : 'bg-white text-slate-900 border border-slate-200 hover:border-[#FF4D94] shadow-sm';
 
   const handleRequest = (e: FormEvent) => {
     e.preventDefault();
@@ -57,6 +77,114 @@ export function AppStoreButtons({ variant = 'plum' }: AppStoreButtonsProps) {
     window.location.href = `mailto:${SITE_CONFIG.email}?subject=${subject}&body=${body}`;
     setSent(true);
   };
+
+  const modal =
+    modalPlatform && mounted
+      ? createPortal(
+          <div
+            className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="download-modal-title"
+            onClick={() => setModalPlatform(null)}
+          >
+            <div
+              className="relative w-full max-w-md rounded-3xl bg-white text-slate-900 p-7 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                onClick={() => setModalPlatform(null)}
+                aria-label="Close download modal"
+                className="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
+              <div className="flex items-center gap-3 mb-4 pr-8">
+                <img
+                  src="/images/icon.png"
+                  alt="MotivAid icon"
+                  width={44}
+                  height={44}
+                  className="w-11 h-11 rounded-2xl shadow-md shadow-[#FF4D94]/25 flex-none"
+                />
+                <div>
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-[#D6246E]">
+                    <Smartphone className="w-3.5 h-3.5" />
+                    {modalPlatform === 'ios' ? 'iOS · App Store / TestFlight' : 'Android · Google Play Beta'}
+                  </span>
+                  <h3 id="download-modal-title" className="font-display font-bold text-xl text-slate-900">
+                    Get MotivAid Pilot Build
+                  </h3>
+                </div>
+              </div>
+
+              <p className="text-sm text-slate-600 leading-relaxed mb-5">
+                Request access to our{' '}
+                <strong className="text-slate-900">
+                  {modalPlatform === 'ios' ? 'iOS TestFlight' : 'Android Play Beta / APK'}
+                </strong>{' '}
+                for your maternity ward or facility evaluation.
+              </p>
+
+              <form onSubmit={handleRequest} className="flex flex-col gap-3.5">
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">
+                    Your Role
+                  </label>
+                  <select
+                    value={role}
+                    onChange={(e) => setRole(e.target.value)}
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#FF4D94]"
+                  >
+                    <option>Midwife / Nurse</option>
+                    <option>Obstetrician / Doctor</option>
+                    <option>Hospital Lead</option>
+                    <option>Ministry / NGO Partner</option>
+                    <option>Investor / Researcher</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">
+                    Facility or Organization
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={facility}
+                    onChange={(e) => setFacility(e.target.value)}
+                    placeholder="Hospital, clinic, or organization"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#FF4D94]"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  className="mt-1 inline-flex items-center justify-center gap-2 w-full rounded-full py-3 px-5 font-semibold text-sm text-[#2A0A1B] bg-rose-gradient shadow-[0_10px_24px_-8px_rgba(255,77,148,0.8)] hover:opacity-95 transition-opacity cursor-pointer"
+                >
+                  Request {modalPlatform === 'ios' ? 'iOS' : 'Android'} Access
+                  <ArrowUpRight className="w-4 h-4" />
+                </button>
+
+                {sent && (
+                  <p className="flex items-center gap-2 text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 font-medium">
+                    <CheckCircle2 className="w-4 h-4 flex-none text-emerald-600" />
+                    Email draft opened to {SITE_CONFIG.email}.
+                  </p>
+                )}
+
+                <p className="flex items-center gap-1.5 text-xs text-slate-400 mt-1">
+                  <ShieldCheck className="w-3.5 h-3.5 text-slate-400 flex-none" />
+                  Works offline on the ward. No internet required during care.
+                </p>
+              </form>
+            </div>
+          </div>,
+          document.body
+        )
+      : null;
 
   return (
     <>
@@ -96,109 +224,7 @@ export function AppStoreButtons({ variant = 'plum' }: AppStoreButtonsProps) {
         </button>
       </div>
 
-      {modalPlatform && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#0E050B]/80 backdrop-blur-md"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="download-modal-title"
-          onClick={() => setModalPlatform(null)}
-        >
-          <div
-            className="relative w-full max-w-md rounded-3xl bg-[#26101E] text-[#FCEFF5] p-7 shadow-2xl border border-[#6B3350]"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              onClick={() => setModalPlatform(null)}
-              aria-label="Close download modal"
-              className="absolute top-5 right-5 p-2 rounded-full text-[#C79DB2] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            <div className="flex items-center gap-3 mb-4">
-              <img
-                src="/images/icon.png"
-                alt="MotivAid icon"
-                width={44}
-                height={44}
-                className="w-11 h-11 rounded-2xl shadow-md shadow-[#FF4D94]/30"
-              />
-              <div>
-                <span className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-[#FF8FB8]">
-                  <Smartphone className="w-3.5 h-3.5" />
-                  {modalPlatform === 'ios' ? 'iOS · App Store / TestFlight' : 'Android · Google Play Beta'}
-                </span>
-                <h3 id="download-modal-title" className="font-display font-bold text-xl text-white">
-                  Get MotivAid Pilot Build
-                </h3>
-              </div>
-            </div>
-
-            <p className="text-sm text-[#E3BFD0] leading-relaxed mb-5">
-              Request instant access to our{' '}
-              <strong className="text-white">
-                {modalPlatform === 'ios' ? 'iOS TestFlight' : 'Android Play Beta / APK'}
-              </strong>{' '}
-              for your maternity ward or clinical evaluation.
-            </p>
-
-            <form onSubmit={handleRequest} className="flex flex-col gap-3.5">
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#C79DB2] mb-1">
-                  Your Role
-                </label>
-                <select
-                  value={role}
-                  onChange={(e) => setRole(e.target.value)}
-                  className="w-full rounded-xl border border-[#5A2B45] bg-[#1A0A14] px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FF4D94]"
-                >
-                  <option>Midwife / Nurse</option>
-                  <option>Obstetrician / Doctor</option>
-                  <option>Hospital Lead</option>
-                  <option>Ministry / NGO Partner</option>
-                  <option>Investor / Researcher</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#C79DB2] mb-1">
-                  Facility or Organization
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={facility}
-                  onChange={(e) => setFacility(e.target.value)}
-                  placeholder="Hospital, clinic, or organization"
-                  className="w-full rounded-xl border border-[#5A2B45] bg-[#1A0A14] px-3.5 py-2.5 text-sm text-white placeholder:text-[#8A5A72] focus:outline-none focus:ring-2 focus:ring-[#FF4D94]"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="mt-1 inline-flex items-center justify-center gap-2 w-full rounded-full py-3 px-5 font-semibold text-sm text-[#2A0A1B] bg-rose-gradient shadow-lg shadow-[#FF4D94]/30 hover:opacity-95 transition-opacity cursor-pointer"
-              >
-                Request {modalPlatform === 'ios' ? 'iOS' : 'Android'} Access
-                <ArrowUpRight className="w-4 h-4" />
-              </button>
-
-              {sent && (
-                <p className="flex items-center gap-2 text-xs text-[#FFC2DB] bg-[#FF4D94]/15 border border-[#FF4D94]/35 rounded-xl px-3 py-2 font-medium">
-                  <CheckCircle2 className="w-4 h-4 flex-none text-[#FF8FB8]" />
-                  Email draft opened to {SITE_CONFIG.email}.
-                </p>
-              )}
-
-              <p className="flex items-center gap-1.5 text-xs text-[#C79DB2] mt-1">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#FF8FB8] flex-none" />
-                Offline-first build · Zero cloud dependency during bedside care.
-              </p>
-            </form>
-          </div>
-        </div>
-      )}
+      {modal}
     </>
   );
 }

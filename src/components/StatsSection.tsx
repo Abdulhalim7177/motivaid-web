@@ -44,7 +44,7 @@ function AnimatedNumber({ target, suffix }: { target: number; suffix: string }) 
   return (
     <div
       ref={ref}
-      className="font-display font-bold text-[clamp(42px,5vw,58px)] leading-none text-rose-gradient tabular-nums"
+      className="font-display font-bold text-[clamp(42px,5vw,56px)] leading-none text-rose-gradient tabular-nums"
     >
       {display.toLocaleString('en-US')}
       {suffix}
@@ -56,18 +56,18 @@ export function StatsSection() {
   return (
     <section
       aria-label="Global maternal health figures"
-      className="bg-gradient-to-b from-[#26101E] to-[#1A0A14] border-y border-[#4A2339] py-16 sm:py-20"
+      className="bg-[#0F172A] dark-grid-pattern text-white py-16 sm:py-20 border-y border-slate-800"
     >
       <div className="max-w-[1160px] mx-auto px-6 sm:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
           {IMPACT_STATS.map((stat) => (
             <div key={stat.label}>
               <AnimatedNumber target={stat.value} suffix={stat.suffix} />
-              <p className="mt-3 text-[15px] text-[#E3BFD0] leading-relaxed">{stat.label}</p>
+              <p className="mt-3 text-[15px] text-slate-300 leading-relaxed">{stat.label}</p>
             </div>
           ))}
         </div>
-        <p className="mt-9 text-xs text-[#C79DB2]">
+        <p className="mt-9 text-xs text-slate-400">
           Sources: WHO (2023, 2025) · UNICEF · New England Journal of Medicine E-MOTIVE Trial (2023).
         </p>
       </div>
