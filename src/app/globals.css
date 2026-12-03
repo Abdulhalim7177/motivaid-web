@@ -39,7 +39,55 @@
   font-family: var(--font-space-grotesk), system-ui, sans-serif;
 }
 
-/* Rose button & highlight gradients */
+/* Solid darker rose button */
+.btn-rose-solid {
+  background-color: #b3125a;
+  color: #ffffff;
+  box-shadow: 0 10px 24px -10px rgba(179, 18, 90, 0.65);
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-rose-solid:hover {
+  background-color: #960e4b;
+  box-shadow: 0 14px 30px -10px rgba(150, 14, 75, 0.75);
+}
+
+/* 3D stage & slide transitions */
+.stage-3d {
+  perspective: 1200px;
+}
+
+@keyframes stageEnter3D {
+  0% {
+    opacity: 0;
+    transform: translate3d(28px, 10px, -70px) rotateY(-8deg) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
+  }
+}
+
+.animate-stage-3d {
+  animation: stageEnter3D 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform-style: preserve-3d;
+}
+
+@keyframes progressFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-progress-fill {
+  transform-origin: left center;
+  animation: progressFill 6s linear forwards;
+}
+
+/* Rose highlight gradients (text & indicators only) */
 .bg-rose-gradient {
   background: linear-gradient(120deg, #ff4d94 0%, #ff7ab0 48%, #ffb3d1 100%);
 }

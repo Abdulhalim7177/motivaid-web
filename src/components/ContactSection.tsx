@@ -130,7 +130,7 @@ export function ContactSection() {
 
                   <button
                     type="submit"
-                    className="mt-1 inline-flex items-center justify-center gap-2 w-full rounded-full py-3.5 px-6 font-semibold text-sm text-[#2A0A1B] bg-rose-gradient shadow-[0_12px_28px_-8px_rgba(255,77,148,0.8)] hover:opacity-95 transition-opacity cursor-pointer"
+                    className="mt-1 inline-flex items-center justify-center gap-2 w-full rounded-full py-3.5 px-6 font-semibold text-sm btn-rose-solid cursor-pointer"
                   >
                     Send Inquiry
                     <ArrowUpRight className="w-4 h-4" />

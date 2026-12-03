@@ -57,7 +57,7 @@ export function AppStoreButtons({ variant = 'rose' }: AppStoreButtonsProps) {
 
   const primaryStyle =
     variant === 'rose'
-      ? 'bg-rose-gradient text-[#2A0A1B] shadow-[0_12px_28px_-10px_rgba(255,77,148,0.75)] hover:shadow-[0_16px_34px_-8px_rgba(255,77,148,0.9)]'
+      ? 'btn-rose-solid'
       : variant === 'light'
       ? 'bg-white text-slate-900 border border-white/80 hover:bg-rose-50 shadow-lg shadow-slate-950/15'
       : 'bg-slate-900 text-white border border-slate-800 hover:bg-slate-800 shadow-lg shadow-slate-900/15';
@@ -162,7 +162,7 @@ export function AppStoreButtons({ variant = 'rose' }: AppStoreButtonsProps) {
 
                 <button
                   type="submit"
-                  className="mt-1 inline-flex items-center justify-center gap-2 w-full rounded-full py-3 px-5 font-semibold text-sm text-[#2A0A1B] bg-rose-gradient shadow-[0_10px_24px_-8px_rgba(255,77,148,0.8)] hover:opacity-95 transition-opacity cursor-pointer"
+                  className="mt-1 inline-flex items-center justify-center gap-2 w-full rounded-full py-3 px-5 font-semibold text-sm btn-rose-solid cursor-pointer"
                 >
                   Request {modalPlatform === 'ios' ? 'iOS' : 'Android'} Access
                   <ArrowUpRight className="w-4 h-4" />

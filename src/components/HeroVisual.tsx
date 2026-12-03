@@ -107,7 +107,7 @@ export function HeroVisual() {
                     <span
                       className={`flex-none w-5 h-5 rounded-md border-2 flex items-center justify-center transition-all ${
                         isDone
-                          ? 'bg-rose-gradient border-transparent text-[#2A0A1B]'
+                          ? 'bg-[#B3125A] border-transparent text-white'
                           : 'border-slate-500 text-transparent'
                       }`}
                     >
@@ -132,7 +132,7 @@ export function HeroVisual() {
       <button
         type="button"
         onClick={() => setInteractive((prev) => !prev)}
-        className="relative z-10 mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-[#2A0A1B] bg-rose-gradient shadow-[0_10px_24px_-8px_rgba(255,77,148,0.8)] hover:opacity-95 transition-all cursor-pointer"
+        className="relative z-10 mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold btn-rose-solid hover:-translate-y-0.5 cursor-pointer"
       >
         {interactive ? (
           <>

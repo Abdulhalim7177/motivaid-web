@@ -60,7 +60,7 @@ export function Navbar() {
           </a>
           <a
             href="#contact"
-            className="inline-flex items-center px-5 py-2.5 rounded-full font-semibold text-sm text-[#2A0A1B] bg-rose-gradient shadow-[0_10px_24px_-8px_rgba(255,77,148,0.8)] hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-8px_rgba(255,77,148,0.95)] transition-all"
+            className="inline-flex items-center px-5 py-2.5 rounded-full font-semibold text-sm btn-rose-solid hover:-translate-y-0.5"
           >
             Request Pilot
           </a>
@@ -69,7 +69,7 @@ export function Navbar() {
         <div className="flex items-center gap-2.5 md:hidden">
           <a
             href="#download"
-            className="inline-flex items-center px-4 py-2 rounded-full font-semibold text-xs text-[#2A0A1B] bg-rose-gradient"
+            className="inline-flex items-center px-4 py-2 rounded-full font-semibold text-xs btn-rose-solid"
           >
             Get App
           </a>
@@ -100,7 +100,7 @@ export function Navbar() {
           <a
             href="#contact"
             onClick={() => setMenuOpen(false)}
-            className="mt-2 inline-flex items-center justify-center py-3 rounded-full font-semibold text-sm text-[#2A0A1B] bg-rose-gradient"
+            className="mt-2 inline-flex items-center justify-center py-3 rounded-full font-semibold text-sm btn-rose-solid"
           >
             Request Pilot
           </a>
