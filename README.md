@@ -35,6 +35,15 @@ pnpm run deploy
    - In the Cloudflare Dashboard → **Workers & Pages** → **`motivaid-web`** → **Custom domains** → **Set up a custom domain** → enter `usemotivaid.com`.
    - Cloudflare automatically configures DNS and SSL if the domain is on your Cloudflare account.
 
+## Automatic CI/CD (GitHub Actions)
+
+Every push to `main` automatically builds and deploys `./out` to Cloudflare Pages via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). Pull requests run typecheck and build verification automatically.
+
+Add these two repository secrets in GitHub (**Settings → Secrets and variables → Actions**):
+
+- `CLOUDFLARE_API_TOKEN` — Cloudflare API token with **Cloudflare Pages: Edit** permission
+- `CLOUDFLARE_ACCOUNT_ID` — Your Cloudflare Account ID (found in the Cloudflare Dashboard sidebar)
+
 ## Updating Contact Details
 
 Edit `SITE_CONFIG` in [`src/data/content.ts`](src/data/content.ts) to update the team email, phone number, or copy.
