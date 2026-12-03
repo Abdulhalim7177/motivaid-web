@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #1a0a14;
+  --bg2: #26101e;
+  --card: #2f1426;
+  --line: #4a2339;
+  --text: #fceff5;
+  --muted: #e3bfd0;
+  --faint: #c79db2;
+  --pink: #ff4d94;
+  --pink2: #ff8fb8;
+  --pink3: #ffc2db;
+  --magenta: #d6246e;
+  --ink: #3a1028;
+  --paper: #fff1f6;
+  --paper2: #ffe0ec;
+  --deep: #b3125a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-inter), system-ui, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  }
+}
+
+.font-display {
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+}
+
+.text-grad {
+  background: linear-gradient(120deg, #ff4d94 0%, #ff7ab0 45%, #ffb3d1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-grad-deep {
+  background: linear-gradient(135deg, #d6246e 0%, #ff4d94 55%, #ff9cc4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-grad-pink {
+  background: linear-gradient(120deg, #ff4d94 0%, #ff7ab0 45%, #ffb3d1 100%);
+}
+
+.bg-grad-deep {
+  background: linear-gradient(135deg, #d6246e 0%, #ff4d94 55%, #ff9cc4 100%);
+}
+
+.shimmer-text {
+  background: linear-gradient(100deg, #ff4d94 10%, #ffc2db 40%, #ff4d94 70%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 5s linear infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -220% 0;
+  }
+}
+
+@keyframes drift1 {
+  to {
+    transform: translate(140px, 100px) scale(1.12);
+  }
+}
+
+@keyframes drift2 {
+  to {
+    transform: translate(-160px, -90px) scale(1.08);
+  }
+}
+
+@keyframes drift3 {
+  to {
+    transform: translate(-120px, 80px) scale(0.88);
+  }
+}
+
+@keyframes floatPhone {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-0.5deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(0.5deg);
+  }
+}
+
+@keyframes ringPulse {
+  0%,
+  100% {
+    opacity: 0.32;
+    transform: translate(-50%, -50%) scale(0.96);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+}
+
+@keyframes flowBg {
+  to {
+    background-position: 100% 100%;
+  }
+}
+
+.animate-drift-1 {
+  animation: drift1 16s ease-in-out infinite alternate;
+}
+
+.animate-drift-2 {
+  animation: drift2 19s ease-in-out infinite alternate;
+}
+
+.animate-drift-3 {
+  animation: drift3 22s ease-in-out infinite alternate;
+}
+
+.animate-float-phone {
+  animation: floatPhone 6s ease-in-out infinite;
+}
+
+.animate-ring-1 {
+  animation: ringPulse 4.5s ease-in-out infinite;
+}
+
+.animate-ring-2 {
+  animation: ringPulse 4.5s ease-in-out 1.2s infinite;
+}
+
+.animate-contact-flow {
+  background: linear-gradient(135deg, #b3125a 0%, #ff4d94 55%, #ff9cc4 100%);
+  background-size: 200% 200%;
+  animation: flowBg 14s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
