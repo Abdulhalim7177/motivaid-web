@@ -6,9 +6,7 @@ export const SITE_CONFIG = {
   description:
     'MotivAid is a voice-first, offline-capable mobile app that guides birth attendants through the WHO E-MOTIVE response to postpartum haemorrhage and records every action automatically.',
   location: 'Kano, Nigeria',
-  email: 'hello@usemotivaid.com',
-  phone: '+234 (0) 000 000 0000',
-  hasPlaceholderContact: true,
+  email: 'usemotivaid@gmail.com',
 } as const;
 
 export const NAV_LINKS = [
