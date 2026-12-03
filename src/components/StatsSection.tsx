@@ -34,7 +34,7 @@ function AnimatedNumber({ target, suffix }: { target: number; suffix: string }) 
           observer.unobserve(entry.target);
         });
       },
-      { threshold: 0.4 }
+      { threshold: 0.45 }
     );
 
     observer.observe(el);
@@ -44,7 +44,7 @@ function AnimatedNumber({ target, suffix }: { target: number; suffix: string }) 
   return (
     <div
       ref={ref}
-      className="font-display font-extrabold text-[clamp(40px,5vw,56px)] leading-none text-brand-gradient-light tabular-nums"
+      className="font-display font-bold text-[clamp(42px,5vw,58px)] leading-none text-rose-gradient tabular-nums"
     >
       {display.toLocaleString('en-US')}
       {suffix}
@@ -55,37 +55,20 @@ function AnimatedNumber({ target, suffix }: { target: number; suffix: string }) 
 export function StatsSection() {
   return (
     <section
-      aria-label="Global maternal health urgency"
-      className="relative bg-[#0F172A] dark-grid-pattern text-white py-20 sm:py-24 overflow-hidden"
+      aria-label="Global maternal health figures"
+      className="bg-gradient-to-b from-[#26101E] to-[#1A0A14] border-y border-[#4A2339] py-16 sm:py-20"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[720px] h-px bg-gradient-to-r from-transparent via-[#D946EF] to-transparent"
-      />
-      <div className="max-w-[1200px] mx-auto px-6 sm:px-8">
-        <div className="max-w-2xl mb-12">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#E879F9] mb-3">
-            Why We Exist
-          </p>
-          <h2 className="font-display font-bold text-3xl sm:text-4xl text-white leading-tight">
-            Postpartum haemorrhage is the leading cause of maternal death — and the most preventable.
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="max-w-[1160px] mx-auto px-6 sm:px-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
           {IMPACT_STATS.map((stat) => (
-            <div
-              key={stat.label}
-              className="rounded-3xl bg-[#1E293B]/80 border border-white/10 p-6 sm:p-7 backdrop-blur-sm"
-            >
+            <div key={stat.label}>
               <AnimatedNumber target={stat.value} suffix={stat.suffix} />
-              <p className="mt-3 text-[15px] text-slate-300 leading-relaxed">{stat.label}</p>
+              <p className="mt-3 text-[15px] text-[#E3BFD0] leading-relaxed">{stat.label}</p>
             </div>
           ))}
         </div>
-
-        <p className="mt-8 text-xs text-slate-400">
-          Clinical sources: World Health Organization (2023, 2025); UNICEF Maternal Mortality Estimates; New England Journal of Medicine E-MOTIVE Trial (2023).
+        <p className="mt-9 text-xs text-[#C79DB2]">
+          Sources: WHO (2023, 2025) · UNICEF · New England Journal of Medicine E-MOTIVE Trial (2023).
         </p>
       </div>
     </section>

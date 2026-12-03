@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
+import { Inter, Space_Grotesk } from 'next/font/google';
 import { SITE_CONFIG } from '@/data/content';
 import './globals.css';
 
@@ -9,10 +9,10 @@ const inter = Inter({
   display: 'swap',
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
+const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
-  weight: ['500', '600', '700', '800'],
-  variable: '--font-plus-jakarta',
+  weight: ['500', '700'],
+  variable: '--font-space-grotesk',
   display: 'swap',
 });
 
@@ -24,11 +24,10 @@ export const metadata: Metadata = {
     'MotivAid',
     'maternal health startup',
     'postpartum haemorrhage',
-    'PPH clinical decision support',
     'WHO E-MOTIVE',
     'AI blood loss estimation',
-    'voice-guided medical app',
-    'Nigeria health tech',
+    'wearables vitals monitoring',
+    'clinical decision support',
   ],
   icons: {
     icon: '/favicon.png',
@@ -44,7 +43,7 @@ export const metadata: Metadata = {
         url: '/images/icon.png',
         width: 1024,
         height: 1024,
-        alt: 'MotivAid mobile app icon',
+        alt: 'MotivAid brand icon',
       },
     ],
     locale: 'en_NG',
@@ -59,7 +58,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#D946EF',
+  themeColor: '#1A0A14',
 };
 
 export default function RootLayout({
@@ -68,8 +67,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${plusJakarta.variable}`}>
-      <body className="selection:bg-[#D946EF]/20 selection:text-[#7E22CE]">{children}</body>
+    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
+      <body className="selection:bg-[#FF4D94]/30 selection:text-[#FFC2DB]">{children}</body>
     </html>
   );
 }

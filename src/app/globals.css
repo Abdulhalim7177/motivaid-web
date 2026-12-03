@@ -1,32 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  /* MotivAid Mobile App Palette (from constants/theme.ts) */
-  --primary: #d946ef;
-  --primary-light: #e879f9;
-  --primary-dark: #c026d3;
-
-  --secondary: #a855f7;
-  --secondary-light: #c084fc;
-  --secondary-dark: #9333ea;
-  --purple-deep: #7e22ce;
-
-  --accent: #f43f5e;
-  --accent-dark: #e11d48;
-
-  --success: #10b981;
-  --warning: #f59e0b;
-  --info: #06b6d4;
-  --danger: #ef4444;
-
-  --bg-light: #f8fafc;
-  --surface-light: #ffffff;
-  --border-light: #e2e8f0;
-  --ink: #0f172a;
-  --ink-muted: #475569;
-
-  --bg-dark: #0f172a;
-  --surface-dark: #1e293b;
+  --bg: #1a0a14;
+  --bg2: #26101e;
+  --card: #2f1426;
+  --line: #4a2339;
+  --text: #fceff5;
+  --muted: #e3bfd0;
+  --faint: #c79db2;
+  --pink: #ff4d94;
+  --pink2: #ff8fb8;
+  --pink3: #ffc2db;
+  --magenta: #d6246e;
+  --ink: #3a1028;
+  --paper: #fff1f6;
+  --paper2: #ffe0ec;
+  --deep: #b3125a;
 }
 
 @layer base {
@@ -35,8 +24,8 @@
   }
 
   body {
-    background-color: var(--bg-light);
-    color: var(--ink);
+    background-color: var(--bg);
+    color: var(--text);
     font-family: var(--font-inter), system-ui, sans-serif;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
@@ -46,55 +35,84 @@
   h2,
   h3,
   h4 {
-    font-family: var(--font-plus-jakarta), system-ui, sans-serif;
+    font-family: var(--font-space-grotesk), system-ui, sans-serif;
   }
 }
 
 .font-display {
-  font-family: var(--font-plus-jakarta), system-ui, sans-serif;
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
 }
 
-.bg-brand-gradient {
-  background: linear-gradient(135deg, #d946ef 0%, #a855f7 55%, #7e22ce 100%);
+.bg-rose-gradient {
+  background: linear-gradient(120deg, #ff4d94 0%, #ff7ab0 48%, #ffb3d1 100%);
 }
 
-.bg-brand-gradient-soft {
-  background: linear-gradient(135deg, #fdf4ff 0%, #f5f3ff 50%, #fff1f2 100%);
+.bg-rose-deep {
+  background: linear-gradient(135deg, #d6246e 0%, #ff4d94 55%, #ff9cc4 100%);
 }
 
-.bg-accent-gradient {
-  background: linear-gradient(135deg, #f43f5e 0%, #d946ef 100%);
-}
-
-.text-brand-gradient {
-  background: linear-gradient(120deg, #c026d3 0%, #9333ea 50%, #e11d48 100%);
+.text-rose-gradient {
+  background: linear-gradient(120deg, #ff4d94 0%, #ff8fb8 50%, #ffc2db 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-.text-brand-gradient-light {
-  background: linear-gradient(120deg, #f0abfc 0%, #c084fc 50%, #fda4af 100%);
+.text-rose-deep {
+  background: linear-gradient(135deg, #b3125a 0%, #d6246e 50%, #ff4d94 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-.hero-grid-pattern {
-  background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
+.shimmer-rose {
+  background: linear-gradient(100deg, #ff4d94 10%, #ffc2db 42%, #ff4d94 74%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 5.5s linear infinite;
 }
 
-.dark-grid-pattern {
+.plum-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(to right, rgba(255, 194, 219, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 194, 219, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
-@keyframes floatSlow {
+.glass-plum {
+  background: linear-gradient(160deg, rgba(47, 20, 38, 0.72), rgba(26, 10, 20, 0.85));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 143, 184, 0.16);
+}
+
+.animate-contact-flow {
+  background: linear-gradient(135deg, #b3125a 0%, #ff4d94 55%, #ff9cc4 100%);
+  background-size: 200% 200%;
+  animation: flowBg 14s ease-in-out infinite alternate;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -220% 0;
+  }
+}
+
+@keyframes drift1 {
+  to {
+    transform: translate(110px, 80px) scale(1.12);
+  }
+}
+
+@keyframes drift2 {
+  to {
+    transform: translate(-120px, -70px) scale(1.08);
+  }
+}
+
+@keyframes floatGentle {
   0%,
   100% {
     transform: translateY(0px);
@@ -104,24 +122,22 @@
   }
 }
 
-@keyframes pulseSoft {
-  0%,
-  100% {
-    opacity: 0.45;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.75;
-    transform: scale(1.06);
+@keyframes flowBg {
+  to {
+    background-position: 100% 100%;
   }
 }
 
-.animate-float-slow {
-  animation: floatSlow 6s ease-in-out infinite;
+.animate-drift-1 {
+  animation: drift1 18s ease-in-out infinite alternate;
 }
 
-.animate-pulse-soft {
-  animation: pulseSoft 7s ease-in-out infinite;
+.animate-drift-2 {
+  animation: drift2 22s ease-in-out infinite alternate;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 6.5s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
