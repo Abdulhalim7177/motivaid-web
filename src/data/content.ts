@@ -12,19 +12,19 @@ export const SITE_CONFIG = {
 
 export const NAV_LINKS = [
   { label: 'Product', href: '#product' },
+  { label: 'AI & Wearables', href: '#intelligence' },
   { label: 'How It Works', href: '#workflow' },
-  { label: 'Clinical & AI', href: '#modes' },
+  { label: 'Clinical & Training', href: '#modes' },
   { label: 'Evidence', href: '#evidence' },
   { label: 'Roadmap', href: '#scale' },
-  { label: 'Team', href: '#team' },
 ] as const;
 
 export const TRUST_PILLARS = [
   'WHO E-MOTIVE Aligned',
   '100% Offline-First SQLite',
-  'Hands-Free Voice Co-Pilot',
-  'On-Device Edge AI (TFLite)',
-  'Built in Kano, Nigeria',
+  'On-Device Blood-Loss AI',
+  'BLE Wearables Ready',
+  'Voice Decision-Assist',
 ] as const;
 
 export const EMOTIVE_STEPS = [
@@ -169,6 +169,51 @@ export const EVIDENCE_CARDS = [
   },
 ] as const;
 
+export const INTELLIGENCE_PILLARS = [
+  {
+    id: 'ai-blood-loss',
+    icon: 'camera',
+    tag: 'Edge Computer Vision · Prototype',
+    title: 'AI Blood-Loss Estimation',
+    summary:
+      'Visual estimation of blood loss is notoriously inaccurate under delivery-room stress. MotivAid runs a two-stage on-device neural pipeline right on the smartphone camera.',
+    bullets: [
+      'Stage 1 — Stain Segmentation: Identifies and isolates blood regions across calibrated drapes, surgical pads, and collection bowls.',
+      'Stage 2 — Volume Regression: Estimates blood volume in millilitres (mL) locally via TensorFlow Lite with zero cloud upload or internet latency.',
+      'Clinical Transparency: Trained on ~500 laboratory images and gated as a research prototype until validated on real births with ethics approval.',
+    ],
+    accent: 'cyan',
+  },
+  {
+    id: 'wearables',
+    icon: 'watch',
+    tag: 'Connected Maternal Telemetry',
+    title: 'Wearables for Continuous Vitals Monitoring',
+    summary:
+      'Silent internal bleeding can be missed until it is too late. MotivAid is architected to pair with low-cost Bluetooth (BLE) maternal wearables for continuous postpartum surveillance.',
+    bullets: [
+      'Streams Heart Rate (HR), Blood Pressure (BP), SpO₂, and temperature directly into the patient’s live monitoring chart.',
+      'Auto-computes Shock Index (HR ÷ Systolic BP) and alerts the ward when early hemodynamic instability (SI ≥ 0.9) is detected.',
+      'Works seamlessly alongside voice and manual vitals entry so facilities without wearables still get full interval tracking.',
+    ],
+    accent: 'purple',
+  },
+  {
+    id: 'decision-assist',
+    icon: 'brain',
+    tag: 'Real-Time Clinical Co-Pilot',
+    title: 'Decision-Assist Making Engine',
+    summary:
+      'MotivAid fuses patient risk factors, blood-loss readings, and live vital trends into clear, voice-guided next actions — reducing cognitive load when every second counts.',
+    bullets: [
+      'Dynamic Risk & Threshold Alerts: Automatically flags High-Risk deliveries and triggers the 15-minute WHO E-MOTIVE response at ≥500 mL or abnormal Shock Index.',
+      'Protocol-Driven Next Steps: Recommends exact intervention sequences (uterine massage, oxytocics, TXA, IV fluids) and guides 4 Ts root-cause checks.',
+      'Escalation & Handoff Ready: Prompts timely escalation for refractory bleeding and generates a timestamped PDF handoff summary for receiving doctors.',
+    ],
+    accent: 'fuchsia',
+  },
+] as const;
+
 export const SCALE_STAGES = [
   {
     phase: 'Phase 01',
@@ -197,33 +242,6 @@ export const SCALE_STAGES = [
     status: 'Vision',
     description:
       'Bring voice-first, offline-capable obstetric decision support to every frontline ward where childbirth is not yet safe.',
-  },
-] as const;
-
-export const TEAM_MEMBERS = [
-  {
-    initials: 'AB',
-    name: 'Aisha Baffa Abubakar',
-    role: 'Lead Founder',
-    focus: 'Clinical vision, maternal health partnerships & pilot strategy',
-  },
-  {
-    initials: 'AY',
-    name: 'Abdulhalim M. Yaro',
-    role: 'Technical Lead',
-    focus: 'Mobile architecture, voice engine, edge AI & cloud systems',
-  },
-  {
-    initials: 'MA',
-    name: 'Munir K. Ammani',
-    role: 'Core Team',
-    focus: 'Product operations, field deployment & facility coordination',
-  },
-  {
-    initials: 'HB',
-    name: 'Halima H. Bello',
-    role: 'Core Team',
-    focus: 'Clinical research, user feedback & community engagement',
   },
 ] as const;
 

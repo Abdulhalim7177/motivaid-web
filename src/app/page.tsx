@@ -1,5 +1,6 @@
 import {
   Activity,
+  BrainCircuit,
   Camera,
   CheckCircle2,
   GraduationCap,
@@ -7,6 +8,7 @@ import {
   ShieldCheck,
   Sparkles,
   Stethoscope,
+  Watch,
   WifiOff,
 } from 'lucide-react';
 import { AppShowcasePhone } from '@/components/AppShowcasePhone';
@@ -19,10 +21,10 @@ import {
   APP_MODES,
   BENTO_FEATURES,
   EVIDENCE_CARDS,
+  INTELLIGENCE_PILLARS,
   NAV_LINKS,
   SCALE_STAGES,
   SITE_CONFIG,
-  TEAM_MEMBERS,
   TRUST_PILLARS,
   WORKFLOW_STEPS,
 } from '@/data/content';
@@ -51,6 +53,27 @@ const BENTO_STYLES = {
     badge: 'bg-cyan-100 text-[#0E7490]',
     iconWrap: 'bg-cyan-50 text-[#0891B2] border-cyan-200',
     dot: 'bg-[#06B6D4]',
+  },
+} as const;
+
+const INTELLIGENCE_STYLES = {
+  cyan: {
+    icon: Camera,
+    pill: 'bg-cyan-50 text-cyan-800 border-cyan-200',
+    iconBg: 'bg-gradient-to-br from-cyan-500 to-blue-600 text-white shadow-cyan-500/25',
+    check: 'text-cyan-600',
+  },
+  purple: {
+    icon: Watch,
+    pill: 'bg-purple-50 text-purple-800 border-purple-200',
+    iconBg: 'bg-gradient-to-br from-[#A855F7] to-[#7E22CE] text-white shadow-purple-500/25',
+    check: 'text-[#9333EA]',
+  },
+  fuchsia: {
+    icon: BrainCircuit,
+    pill: 'bg-fuchsia-50 text-fuchsia-800 border-fuchsia-200',
+    iconBg: 'bg-gradient-to-br from-[#D946EF] to-[#F43F5E] text-white shadow-fuchsia-500/25',
+    check: 'text-[#C026D3]',
   },
 } as const;
 
@@ -211,8 +234,68 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* AI, WEARABLES & DECISION-ASSIST DEEP DIVE */}
+        <section id="intelligence" className="py-24 sm:py-28 bg-[#F8FAFC] border-t border-slate-200/80">
+          <div className="max-w-[1200px] mx-auto px-6 sm:px-8">
+            <Reveal>
+              <div className="max-w-3xl">
+                <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-cyan-100 text-cyan-800 mb-4">
+                  Clinical Intelligence &amp; Connected Care
+                </span>
+                <h2 className="font-display font-extrabold text-[clamp(32px,4.5vw,48px)] leading-[1.08] tracking-tight text-slate-900">
+                  Edge AI, wearable vitals, and real-time decision assist — working as one system.
+                </h2>
+                <p className="mt-4 text-lg text-slate-600 leading-relaxed">
+                  MotivAid combines computer vision for blood loss, continuous wearable vitals telemetry, and protocol-driven decision support so frontline teams detect danger earlier and act faster.
+                </p>
+              </div>
+            </Reveal>
+
+            <div className="mt-14 grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {INTELLIGENCE_PILLARS.map((pillar, i) => {
+                const style = INTELLIGENCE_STYLES[pillar.accent];
+                const Icon = style.icon;
+                return (
+                  <Reveal key={pillar.id} delay={i * 90}>
+                    <div className="h-full rounded-[28px] bg-white border border-slate-200 p-7 sm:p-8 shadow-xs hover:shadow-xl hover:shadow-purple-900/5 hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                      <div className="flex items-center justify-between gap-3 mb-6">
+                        <div
+                          className={`w-12 h-12 rounded-2xl flex items-center justify-center shadow-lg ${style.iconBg}`}
+                        >
+                          <Icon className="w-6 h-6" />
+                        </div>
+                        <span
+                          className={`text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border ${style.pill}`}
+                        >
+                          {pillar.tag}
+                        </span>
+                      </div>
+
+                      <h3 className="font-display font-bold text-2xl text-slate-900 mb-3">
+                        {pillar.title}
+                      </h3>
+                      <p className="text-[15px] text-slate-600 leading-relaxed mb-6">
+                        {pillar.summary}
+                      </p>
+
+                      <ul className="mt-auto flex flex-col gap-3 pt-5 border-t border-slate-100">
+                        {pillar.bullets.map((bullet) => (
+                          <li key={bullet} className="flex items-start gap-2.5 text-sm text-slate-700 leading-relaxed">
+                            <CheckCircle2 className={`w-4 h-4 flex-none mt-0.5 ${style.check}`} />
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </Reveal>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
         {/* WORKFLOW */}
-        <section id="workflow" className="py-24 sm:py-28 bg-[#F8FAFC] border-y border-slate-200/80">
+        <section id="workflow" className="py-24 sm:py-28 bg-white border-y border-slate-200/80">
           <div className="max-w-[1200px] mx-auto px-6 sm:px-8">
             <Reveal>
               <div className="max-w-3xl">
@@ -468,43 +551,6 @@ export default function HomePage() {
                       {stage.region}
                     </h3>
                     <p className="text-sm text-slate-600 leading-relaxed">{stage.description}</p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* TEAM */}
-        <section id="team" className="py-24 sm:py-28 bg-[#F8FAFC] border-t border-slate-200/80">
-          <div className="max-w-[1200px] mx-auto px-6 sm:px-8">
-            <Reveal>
-              <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-fuchsia-100 text-[#A21CAF] mb-4">
-                Founding Team
-              </span>
-              <h2 className="font-display font-extrabold text-[clamp(32px,4.5vw,48px)] leading-[1.08] tracking-tight text-slate-900">
-                Built in Kano by Team MotivAid.
-              </h2>
-            </Reveal>
-
-            <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {TEAM_MEMBERS.map((member, i) => (
-                <Reveal key={member.name} delay={i * 70}>
-                  <div className="h-full rounded-[24px] bg-white border border-slate-200 p-7 flex flex-col gap-4 hover:border-fuchsia-300 hover:-translate-y-1 transition-all shadow-xs">
-                    <div className="w-14 h-14 rounded-2xl bg-brand-gradient text-white flex items-center justify-center font-display font-extrabold text-lg shadow-md shadow-fuchsia-500/20">
-                      {member.initials}
-                    </div>
-                    <div>
-                      <h3 className="font-display font-bold text-lg text-slate-900">
-                        {member.name}
-                      </h3>
-                      <p className="text-xs font-bold uppercase tracking-wider text-[#9333EA] mt-0.5">
-                        {member.role}
-                      </p>
-                      <p className="text-sm text-slate-500 mt-2.5 leading-relaxed">
-                        {member.focus}
-                      </p>
-                    </div>
                   </div>
                 </Reveal>
               ))}
