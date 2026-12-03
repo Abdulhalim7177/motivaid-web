@@ -2,264 +2,209 @@ export const SITE_CONFIG = {
   name: 'MotivAid',
   domain: 'usemotivaid.com',
   url: 'https://usemotivaid.com',
-  tagline: 'Voice-First Clinical AI for Safer Childbirth',
+  tagline: 'Guide every step when seconds count',
   description:
-    'MotivAid is a maternal health-tech startup building a voice-first, offline-capable mobile clinical co-pilot that guides birth attendants through the WHO E-MOTIVE response to postpartum haemorrhage.',
-  location: 'Kano, Nigeria',
+    'MotivAid is a mobile app that guides birth attendants through the WHO E-MOTIVE response to postpartum haemorrhage, tracks vitals, and records every action even without internet.',
+  location: 'Nigeria',
   email: 'usemotivaid@gmail.com',
-  appVersion: 'v1.0 Pilot Release · iOS & Android',
 } as const;
 
 export const NAV_LINKS = [
-  { label: 'Product', href: '#product' },
-  { label: 'AI & Wearables', href: '#intelligence' },
-  { label: 'How It Works', href: '#workflow' },
+  { label: 'Features', href: '#intelligence' },
+  { label: 'How it works', href: '#workflow' },
   { label: 'Clinical & Training', href: '#modes' },
   { label: 'Evidence', href: '#evidence' },
-  { label: 'Roadmap', href: '#scale' },
+  { label: 'Scale', href: '#scale' },
 ] as const;
 
 export const TRUST_PILLARS = [
-  'WHO E-MOTIVE Aligned',
-  '100% Offline-First SQLite',
-  'On-Device Blood-Loss AI',
-  'BLE Wearables Ready',
-  'Voice Decision-Assist',
+  'WHO E-MOTIVE aligned',
+  'Works without internet',
+  'Hands-free voice guidance',
+  'Camera blood-loss AI (prototype)',
+  'Wearable vitals ready',
 ] as const;
 
 export const EMOTIVE_STEPS = [
-  { id: 'massage', title: 'Uterine massage', subtitle: 'Start immediately · q15m check', defaultDone: true },
-  { id: 'oxytocic', title: 'Oxytocic drug', subtitle: 'Oxytocin 10 IU IV/IM per protocol', defaultDone: true },
-  { id: 'txa', title: 'Tranexamic acid', subtitle: '1g IV within 3 hrs of birth', defaultDone: false },
-  { id: 'iv', title: 'IV fluids', subtitle: 'Start isotonic crystalloid infusion', defaultDone: false },
-  { id: 'exam', title: 'Examination (4 Ts)', subtitle: 'Tone · Trauma · Tissue · Thrombin', defaultDone: false },
-  { id: 'escalate', title: 'Escalate care', subtitle: 'If bleeding persists past 15 mins', defaultDone: false },
+  { id: 'massage', title: 'Uterine massage', subtitle: 'Start immediately', defaultDone: true },
+  { id: 'oxytocic', title: 'Oxytocic drug', subtitle: 'Give as per protocol', defaultDone: true },
+  { id: 'txa', title: 'Tranexamic acid', subtitle: 'Within the 15-min window', defaultDone: false },
+  { id: 'iv', title: 'IV fluids', subtitle: 'Start infusion', defaultDone: false },
+  { id: 'exam', title: 'Examination', subtitle: 'Check cause using 4 Ts', defaultDone: false },
+  { id: 'escalate', title: 'Escalate', subtitle: 'If bleeding continues', defaultDone: false },
 ] as const;
 
 export const IMPACT_STATS = [
   {
     value: 70000,
     suffix: '',
-    label: 'mothers lost every year to postpartum haemorrhage',
+    label: 'deaths a year from postpartum haemorrhage',
   },
   {
     value: 14,
     suffix: 'M',
-    label: 'women affected by PPH globally each year',
+    label: 'women affected by it each year',
   },
   {
     value: 60,
     suffix: '%',
-    label: 'reduction in severe PPH using WHO E-MOTIVE (210,132-birth NEJM trial)',
+    label: 'fewer severe bleeds with the E-MOTIVE bundle in a trial of 210,132 births',
   },
   {
     value: 70,
     suffix: '%',
-    label: 'of global maternal deaths in 2023 occurred in sub-Saharan Africa',
-  },
-] as const;
-
-export const BENTO_FEATURES = [
-  {
-    id: 'voice',
-    badge: 'Hands-Free UX',
-    title: 'Voice-First Clinical Guidance',
-    description:
-      'In an obstetric emergency, midwives cannot stop to type. MotivAid speaks step-by-step WHO E-MOTIVE prompts aloud and listens to natural voice responses (“yes”, “done”, “next”) so hands stay on the mother.',
-    highlights: ['Speech recognition + TTS', 'Auto-skips filled fields', 'Adjustable speed & pitch'],
-    accent: 'fuchsia',
-  },
-  {
-    id: 'offline',
-    badge: 'Zero-Signal Resilience',
-    title: 'Offline-First Ward Architecture',
-    description:
-      'Every clinical workflow, timer, and case record runs locally on SQLite with zero internet dependency. When connectivity returns, encrypted records sync automatically to the facility backend.',
-    highlights: ['Local SQLite persistence', 'Automatic background sync', 'Built for rural & busy wards'],
-    accent: 'purple',
-  },
-  {
-    id: 'emotive',
-    badge: 'WHO Protocol Engine',
-    title: '15-Minute E-MOTIVE & 4 Ts Engine',
-    description:
-      'Flags the 500 mL haemorrhage threshold, fires audible escalation alarms, runs a live 15-minute treatment countdown, and walks clinicians through Tone, Trauma, Tissue, and Thrombin diagnostics.',
-    highlights: ['500 mL threshold trigger', 'Live 15-min window timer', 'Timestamped PDF case export'],
-    accent: 'rose',
-  },
-  {
-    id: 'ai',
-    badge: 'Edge AI Prototype',
-    title: 'On-Device AI Blood-Loss Estimation',
-    description:
-      'Dual TensorFlow Lite segmentation and regression models run directly on the phone camera to estimate blood volume on drapes and pads without cloud latency. Currently a research prototype awaiting clinical validation.',
-    highlights: ['Runs 100% on-device (TFLite)', 'No cloud upload required', 'Pending ethics validation'],
-    accent: 'cyan',
+    label: 'of maternal deaths in 2023 were in sub-Saharan Africa',
   },
 ] as const;
 
 export const WORKFLOW_STEPS = [
   {
     num: '01',
-    title: 'Stratify Risk',
+    title: 'Assess risk',
     description:
-      'Capture patient biodata and obstetric history in seconds to classify PPH risk as Low, Medium, or High before delivery.',
+      'Record patient details and obstetric history in seconds to flag low, medium, or high risk before delivery.',
   },
   {
     num: '02',
-    title: 'Detect Early',
+    title: 'Detect early',
     description:
-      'Monitor vital signs and calibrated drape blood loss in real time. Crossing 500 mL immediately triggers spoken alerts.',
+      'Track blood loss and vital signs in real time. Passing the 500 mL mark immediately triggers a spoken alert.',
   },
   {
     num: '03',
-    title: 'Execute E-MOTIVE',
+    title: 'Guide response',
     description:
-      'A 15-minute countdown and hands-free voice checklist guide massage, oxytocics, TXA, IV fluids, 4 Ts exam, and escalation.',
+      'A 15-minute timer and spoken prompts walk the team through massage, oxytocic, TXA, IV fluids, exam, and escalation.',
   },
   {
     num: '04',
-    title: 'Auto-Document',
+    title: 'Keep the record',
     description:
-      'Every intervention and vital sign is timestamped into an audit-ready case timeline and exportable PDF clinical summary.',
+      'Every step and vital sign is timestamped automatically into a clean case summary ready for review or referral.',
   },
 ] as const;
 
 export const APP_MODES = {
   clinical: {
-    eyebrow: 'Mode 01 · Active Bedside Care',
-    title: 'Clinical Decision Support Mode',
-    subtitle:
-      'Designed for high-pressure delivery rooms where seconds determine maternal survival.',
+    title: 'Clinical Mode',
+    subtitle: 'Built for busy delivery rooms when every minute matters.',
     items: [
-      'PPH Risk Assessment with instant Low / Medium / High stratification',
-      'Continuous Vitals & Blood-Loss Monitoring Dashboard with interval alerts',
-      'Interactive 15-Minute WHO E-MOTIVE Bundle Checklist with spoken guidance',
-      '4 Ts Root-Cause Diagnostic Module (Tone, Trauma, Tissue, Thrombin)',
-      'One-tap Timestamped Case Timeline & Shareable PDF Clinical Summary',
+      'Quick PPH risk check (Low, Medium, High)',
+      'Live blood-loss and vital signs tracking with reminders',
+      'Spoken 15-minute WHO E-MOTIVE response checklist',
+      'Built-in 4 Ts cause check (Tone, Trauma, Tissue, Thrombin)',
+      'Automatic timestamped case record and shareable PDF summary',
     ],
   },
   training: {
-    eyebrow: 'Mode 02 · Workforce Readiness',
-    title: 'Tiered Training & Simulation Academy',
-    subtitle:
-      'Train midwives, nurses, and students in the exact same app they rely on during live emergencies.',
+    title: 'Training Mode',
+    subtitle: 'Practice drills and refreshers in the same app used on the ward.',
     items: [
-      'Structured Beginner, Intermediate, and Advanced maternal care tracks',
-      'Interactive PPH emergency simulation drills with real-time scoring',
-      'Built-in video modules, clinical guidelines, and 4 Ts refresher quizzes',
-      'Completion tracking and verifiable digital training certificates',
-      'Offline access so students and rural clinics can practice anywhere',
+      'Beginner, Intermediate, and Advanced maternal care tracks',
+      'Timed emergency drills based on real ward scenarios',
+      'Short lessons, videos, and 4 Ts review quizzes',
+      'Progress tracking and completion certificates for staff',
+      'Available offline for rural clinics and midwifery schools',
     ],
   },
 } as const;
 
 export const EVIDENCE_CARDS = [
   {
-    badge: 'Formative Pilot · Apr–Jul 2026',
-    title: '17 frontline workers across 3 Kano facilities',
+    badge: 'Field Pilot · Apr–Jul 2026',
+    title: '17 workers, 3 facilities',
     description:
-      'Tested with nurse-midwives, doctors, and community health workers in Kano, Nigeria. Measured perceived usability and bedside workflow fit — establishing strong demand ahead of formal clinical trials.',
+      'A formative pilot with nurse-midwives, doctors, and community health workers. It measured usability and ward fit, not clinical outcomes.',
   },
   {
-    badge: 'Transparent AI Disclosure',
-    title: 'AI Blood-Loss Estimation is a research prototype',
+    badge: 'Research Prototype',
+    title: 'AI blood-loss estimate: still a prototype',
     description:
-      'Our on-device TFLite segmentation and regression models were trained on ~500 laboratory images and have not yet been tested on real births. It remains gated as a research prototype until ethics-approved clinical validation.',
+      'Trained on about 500 lab images and not yet tested on real births. It will not be used clinically until validated with an ethics-approved hospital partner.',
   },
 ] as const;
 
 export const INTELLIGENCE_PILLARS = [
   {
     id: 'ai-blood-loss',
-    icon: 'camera',
-    tag: 'Edge Computer Vision · Prototype',
-    title: 'AI Blood-Loss Estimation',
+    tag: 'Prototype · On-device AI',
+    title: 'Camera blood-loss estimation',
     summary:
-      'Visual estimation of blood loss is notoriously inaccurate under delivery-room stress. MotivAid runs a two-stage on-device neural pipeline right on the smartphone camera.',
+      'Guessing blood loss by eye is hard under pressure and often misses severe bleeding. MotivAid uses the phone camera to estimate volume directly on the device, with no internet needed.',
     bullets: [
-      'Stage 1 — Stain Segmentation: Identifies and isolates blood regions across calibrated drapes, surgical pads, and collection bowls.',
-      'Stage 2 — Volume Regression: Estimates blood volume in millilitres (mL) locally via TensorFlow Lite with zero cloud upload or internet latency.',
-      'Clinical Transparency: Trained on ~500 laboratory images and gated as a research prototype until validated on real births with ethics approval.',
+      'Reads blood stains on calibrated drapes, surgical pads, and collection bowls.',
+      'Estimates volume in millilitres locally on the phone in seconds.',
+      'Currently a lab-trained prototype (~500 images) awaiting ethics-approved testing on real deliveries.',
     ],
-    accent: 'cyan',
   },
   {
     id: 'wearables',
-    icon: 'watch',
-    tag: 'Connected Maternal Telemetry',
-    title: 'Wearables for Continuous Vitals Monitoring',
+    tag: 'Connected vitals',
+    title: 'Wearables for continuous vitals monitoring',
     summary:
-      'Silent internal bleeding can be missed until it is too late. MotivAid is architected to pair with low-cost Bluetooth (BLE) maternal wearables for continuous postpartum surveillance.',
+      'Internal bleeding can worsen quietly before anyone notices. MotivAid pairs with affordable maternal wearables to watch vital signs continuously after birth.',
     bullets: [
-      'Streams Heart Rate (HR), Blood Pressure (BP), SpO₂, and temperature directly into the patient’s live monitoring chart.',
-      'Auto-computes Shock Index (HR ÷ Systolic BP) and alerts the ward when early hemodynamic instability (SI ≥ 0.9) is detected.',
-      'Works seamlessly alongside voice and manual vitals entry so facilities without wearables still get full interval tracking.',
+      'Tracks heart rate, blood pressure, oxygen levels, and temperature automatically.',
+      'Calculates Shock Index in real time and alerts staff early if a mother becomes unstable.',
+      'Works alongside voice and manual entry for wards that do not have wearables yet.',
     ],
-    accent: 'purple',
   },
   {
     id: 'decision-assist',
-    icon: 'brain',
-    tag: 'Real-Time Clinical Co-Pilot',
-    title: 'Decision-Assist Making Engine',
+    tag: 'Bedside guidance',
+    title: 'Clear decision support when it counts',
     summary:
-      'MotivAid fuses patient risk factors, blood-loss readings, and live vital trends into clear, voice-guided next actions — reducing cognitive load when every second counts.',
+      'Instead of leaving staff to search charts or recall doses in a panic, MotivAid brings risk level, blood loss, and vitals together into clear spoken next steps.',
     bullets: [
-      'Dynamic Risk & Threshold Alerts: Automatically flags High-Risk deliveries and triggers the 15-minute WHO E-MOTIVE response at ≥500 mL or abnormal Shock Index.',
-      'Protocol-Driven Next Steps: Recommends exact intervention sequences (uterine massage, oxytocics, TXA, IV fluids) and guides 4 Ts root-cause checks.',
-      'Escalation & Handoff Ready: Prompts timely escalation for refractory bleeding and generates a timestamped PDF handoff summary for receiving doctors.',
+      'Starts the 15-minute WHO E-MOTIVE timer the moment bleeding crosses 500 mL or vitals drop.',
+      'Prompts the right order of actions and guides the team through the 4 Ts to find the cause.',
+      'Alerts staff when to escalate and prepares a timestamped summary for receiving doctors.',
     ],
-    accent: 'fuchsia',
   },
 ] as const;
 
 export const SCALE_STAGES = [
   {
-    phase: 'Phase 01',
+    phase: 'Step 01',
     region: 'Nigeria',
-    status: 'In Progress',
-    description:
-      'Complete ethics-approved clinical validation in Kano partner hospitals, then expand across Nigerian states with ministry endorsement.',
+    status: 'Now',
+    description: 'Validate in partner facilities, then expand across states.',
   },
   {
-    phase: 'Phase 02',
+    phase: 'Step 02',
     region: 'West Africa',
     status: 'Next',
-    description:
-      'Localize voice prompts and deploy to neighbouring health systems facing similar maternal mortality challenges.',
+    description: 'Neighbouring countries with similar ward realities and maternal health needs.',
   },
   {
-    phase: 'Phase 03',
-    region: 'Sub-Saharan Africa',
+    phase: 'Step 03',
+    region: 'Africa',
     status: 'Planned',
-    description:
-      'Scale with ministries of health and NGO partners adopting the WHO E-MOTIVE care bundle.',
+    description: 'Health systems adopting the WHO E-MOTIVE care bundle.',
   },
   {
-    phase: 'Phase 04',
-    region: 'Global Low-Resource',
-    status: 'Vision',
-    description:
-      'Bring voice-first, offline-capable obstetric decision support to every frontline ward where childbirth is not yet safe.',
+    phase: 'Step 04',
+    region: 'World',
+    status: 'Long-term',
+    description: 'Other low-resource settings where childbirth is not yet safe.',
   },
 ] as const;
 
 export const PARTNERSHIP_ASKS = [
   {
-    title: 'Hospital Pilot Sites',
-    description: 'Maternity wards and state health ministries ready to run structured E-MOTIVE pilots.',
+    title: 'Pilot hospitals',
+    description: 'Maternity wards and state agencies ready to run a structured pilot.',
   },
   {
-    title: 'Clinical Validation & Ethics',
-    description: 'Academic and obstetric research partners to validate accuracy and clinical impact.',
+    title: 'Clinical validation',
+    description: 'Research partners to test accuracy and clinical impact under ethics approval.',
   },
   {
-    title: 'Real Delivery Datasets',
-    description: 'Facilities able to contribute ethics-approved, de-identified data for our AI models.',
+    title: 'Real delivery data',
+    description: 'Facilities able to share approved images and records to improve our AI.',
   },
   {
-    title: 'Startup Funding & Compute',
-    description: 'Impact investors, grants, and GPU/cloud credits to accelerate validation and scale.',
+    title: 'Funding & compute',
+    description: 'Grants, impact investors, and cloud credits to train models and scale.',
   },
 ] as const;

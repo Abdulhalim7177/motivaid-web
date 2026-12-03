@@ -54,7 +54,7 @@ export default function HomePage() {
 
                 <Reveal delay={140}>
                   <p className="mt-6 text-lg sm:text-xl text-[#E3BFD0] leading-relaxed max-w-[540px]">
-                    Voice-first clinical decision support for postpartum haemorrhage — uniting WHO E-MOTIVE, edge AI blood-loss estimation, and wearable vitals telemetry, even offline.
+                    MotivAid walks birth attendants through the WHO E-MOTIVE response to postpartum haemorrhage, tracks vitals, and keeps the case record, even without internet.
                   </p>
                 </Reveal>
 
@@ -107,10 +107,10 @@ export default function HomePage() {
           <div className="max-w-[1160px] mx-auto px-6 sm:px-8">
             <Reveal>
               <p className="text-xs tracking-[0.18em] uppercase font-bold text-rose-gradient mb-3">
-                Intelligence &amp; Connected Care
+                Built for the delivery room
               </p>
               <h2 className="font-display font-bold text-[clamp(32px,4.5vw,48px)] leading-[1.08] tracking-tight text-white max-w-3xl">
-                Edge AI, wearables, and real-time decision assist — in one minimal system.
+                AI blood-loss estimates, wearable vitals, and bedside decision support.
               </h2>
             </Reveal>
 
@@ -131,7 +131,7 @@ export default function HomePage() {
                 How It Works
               </p>
               <h2 className="font-display font-bold text-[clamp(32px,4.5vw,48px)] leading-[1.08] tracking-tight text-[#3A1028] max-w-2xl">
-                From admission to audit trail in four quiet steps.
+                The protocol works. MotivAid helps teams use it every time.
               </h2>
             </Reveal>
 
@@ -259,7 +259,7 @@ export default function HomePage() {
                 Early Evidence
               </p>
               <h2 className="font-display font-bold text-[clamp(32px,4.5vw,48px)] leading-[1.08] tracking-tight text-[#3A1028] mb-12">
-                Stated plainly.
+                Early evidence, stated plainly.
               </h2>
             </Reveal>
 
@@ -274,7 +274,7 @@ export default function HomePage() {
                       We don&rsquo;t waste time figuring out what to do next. The reminders and alert helped us stay on track.
                     </p>
                     <cite className="block mt-5 not-italic text-sm font-medium text-[#6A3A55]">
-                      Frontline maternity worker, Kano pilot
+                      Frontline maternity worker, Nigeria pilot
                     </cite>
                   </blockquote>
                 </Reveal>

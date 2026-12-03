@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 :root {
+  --font-inter: 'Inter';
+  --font-space-grotesk: 'Space Grotesk';
   --bg: #1a0a14;
   --bg2: #26101e;
   --card: #2f1426;

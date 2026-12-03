@@ -1,20 +1,6 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Space_Grotesk } from 'next/font/google';
 import { SITE_CONFIG } from '@/data/content';
 import './globals.css';
-
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  weight: ['500', '700'],
-  variable: '--font-space-grotesk',
-  display: 'swap',
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
@@ -22,7 +8,7 @@ export const metadata: Metadata = {
   description: SITE_CONFIG.description,
   keywords: [
     'MotivAid',
-    'maternal health startup',
+    'maternal health',
     'postpartum haemorrhage',
     'WHO E-MOTIVE',
     'AI blood loss estimation',
@@ -67,7 +53,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"
+        />
+      </head>
       <body className="selection:bg-[#FF4D94]/30 selection:text-[#FFC2DB]">{children}</body>
     </html>
   );

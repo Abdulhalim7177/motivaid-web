@@ -76,15 +76,15 @@ export function IntelligenceShowcase() {
                   <div className="pointer-events-none absolute inset-x-3 h-0.5 bg-gradient-to-r from-transparent via-[#FF8FB8] to-transparent top-1/2 animate-pulse" />
 
                   <div className="absolute bottom-3 inset-x-4 flex items-center justify-between text-[10.5px] font-medium text-[#FFC2DB]">
-                    <span>TFLite Seg + Reg · On-Device</span>
-                    <span>94% mask conf.</span>
+                    <span>On-device camera scan</span>
+                    <span>Prototype</span>
                   </div>
                 </div>
               </div>
               <div className="p-4 sm:p-5 bg-[#1A0A14]/92 border-t border-[#4A2339] flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <span className="text-[11px] uppercase tracking-wider text-[#FF8FB8] font-semibold">
-                    Simulated TFLite Readout
+                    Estimated Blood Loss
                   </span>
                   <div className="font-display font-bold text-2xl text-white tabular-nums">
                     {surface === 'drape' ? '540 mL · PPH Alert' : '310 mL · Monitor'}
@@ -166,7 +166,7 @@ export function IntelligenceShowcase() {
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#FF8FB8]">
                   <Activity className="w-4 h-4 text-[#FF4D94]" />
-                  Real-Time Decision Synthesis
+                  Bedside Decision Support
                 </span>
                 <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#FF4D94]/20 text-[#FFC2DB] border border-[#FF4D94]/40">
                   WHO E-MOTIVE

@@ -53,12 +53,12 @@ export function HeroVisual() {
           <div className="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full glass-plum shadow-xl absolute -right-4 top-10 text-xs font-medium text-[#FCEFF5]">
             <span className="w-2 h-2 rounded-full bg-[#FF4D94] animate-pulse" />
             <Mic className="w-3.5 h-3.5 text-[#FF8FB8]" />
-            Voice Co-Pilot
+            Voice guidance
           </div>
 
           <div className="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full glass-plum shadow-xl absolute -left-5 bottom-16 text-xs font-medium text-[#FCEFF5]">
             <WifiOff className="w-3.5 h-3.5 text-[#FF8FB8]" />
-            100% Offline-First
+            Works offline
           </div>
         </div>
       ) : (
