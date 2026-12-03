@@ -101,23 +101,8 @@ export default function HomePage() {
         {/* STATS (DARK SLATE BAND) */}
         <StatsSection />
 
-        {/* INTERACTIVE AI, WEARABLES & DECISION SUPPORT (WHITE BAND) */}
-        <section id="intelligence" className="py-24 sm:py-28 bg-white">
-          <div className="max-w-[1160px] mx-auto px-6 sm:px-8">
-            <Reveal>
-              <p className="text-xs tracking-[0.18em] uppercase font-bold text-[#D6246E] mb-3">
-                Built for the delivery room
-              </p>
-              <h2 className="font-display font-bold text-[clamp(32px,4.5vw,48px)] leading-[1.08] tracking-tight text-slate-900 max-w-3xl">
-                AI blood-loss estimates, wearable vitals, and bedside decision support.
-              </h2>
-            </Reveal>
-
-            <Reveal delay={100}>
-              <IntelligenceShowcase />
-            </Reveal>
-          </div>
-        </section>
+        {/* SCROLL-DRIVEN 3D DELIVERY ROOM SHOWCASE */}
+        <IntelligenceShowcase />
 
         {/* HOW IT WORKS (SLATE-50 BAND) */}
         <section id="workflow" className="py-24 sm:py-28 bg-[#F8FAFC] border-y border-slate-200/80">
